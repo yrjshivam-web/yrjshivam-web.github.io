@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Academy | Coaching for Board Exams &amp; Competitive Tests</title>
+  <style>
+    :root {
+      --primary: #4338ca;
+      --primary-dark: #312e81;
+      --amber: #f59e0b;
+      --bg: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 0.95rem 0; }
+    .brand { font-weight: 800; font-size: 1.25rem; color: var(--primary-dark); display: flex; align-items: center; gap: 0.5rem; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--amber); display: inline-block; }
+    .nav-links { display: flex; gap: 1.5rem; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.72rem 1.35rem; border-radius: 10px; font-weight: 700; border: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-amber { background: var(--amber); color: #1e1b4b; }
+
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 60%, #4338ca 100%);
+      color: #fff; padding: 4rem 0;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.2rem; align-items: center; }
+    .tag {
+      display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2); color: #fcd34d; font-size: 0.82rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.16; margin-bottom: 1rem; }
+    .hero p { color: #c7d2fe; font-size: 1.04rem; margin-bottom: 1.6rem; max-width: 540px; }
+    .hero-panel {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 18px; padding: 1.6rem; backdrop-filter: blur(8px);
+    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1rem; }
+    .stat-tile { background: rgba(15, 23, 42, 0.45); border-radius: 12px; padding: 1rem; }
+    .stat-tile strong { display: block; font-size: 1.35rem; color: #fcd34d; }
+    .stat-tile span { font-size: 0.82rem; color: #e0e7ff; }
+
+    section { padding: 3.6rem 0; }
+    .sec-head { text-align: center; margin-bottom: 2.2rem; }
+    .sec-head h2 { font-size: 1.9rem; margin-bottom: 0.35rem; }
+    .sec-head p { color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .course-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+    }
+    .course-lvl { font-size: 0.78rem; font-weight: 700; color: var(--primary); background: #e0e7ff; padding: 0.25rem 0.65rem; border-radius: 6px; align-self: flex-start; }
+    .course-card h3 { font-size: 1.18rem; margin: 0.5rem 0 0.35rem; }
+    .course-card p { color: var(--muted); font-size: 0.92rem; }
+    .course-meta { border-top: 1px solid var(--border); padding-top: 0.85rem; display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; color: var(--primary-dark); }
+
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.94rem; }
+    th { background: #eef2ff; color: var(--primary-dark); }
+
+    .inquiry-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 2rem; max-width: 680px; margin: 0 auto;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    input, select {
+      width: 100%; padding: 0.75rem 0.9rem; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.95rem;
+    }
+    .msg { display: none; margin-top: 0.9rem; background: #dcfce7; color: #166534; padding: 0.8rem; border-radius: 10px; font-weight: 600; }
+
+    footer { background: #1e1b4b; color: #c7d2fe; padding: 2rem 0; text-align: center; font-size: 0.9rem; }
+
+    @media (max-width: 880px) {
+      .hero-grid, .grid-3, .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand"><span class="brand-dot"></span> Apex Academy</a>
+      <nav class="nav-links">
+        <a href="#courses">Courses</a>
+        <a href="#batches">Batch Timings</a>
+        <a href="#inquiry">Admission</a>
+      </nav>
+      <a href="#inquiry" class="btn btn-primary">Free Demo Class</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">NEW BATCHES STARTING SOON</span>
+        <h1>Build Strong Concepts for Board &amp; Competitive Exams</h1>
+        <p>Focused small-batch classroom &amp; doubt sessions for Class 9–12, JEE, NEET, and Foundation students with weekly test tracking.</p>
+        <div style="display:flex; gap:0.9rem; flex-wrap:wrap;">
+          <a href="#inquiry" class="btn btn-amber">Book 3-Day Free Trial</a>
+          <a href="#courses" class="btn" style="border:1px solid rgba(255,255,255,0.35); color:#fff;">Explore Courses</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <h3 style="margin-bottom:0.35rem;">2026 Academic Highlights</h3>
+        <p style="font-size:0.9rem; color:#c7d2fe; margin-bottom:0.5rem;">Structured notes, weekly OMR/board tests, and parent progress updates.</p>
+        <div class="stat-grid">
+          <div class="stat-tile"><strong>96.4%</strong><span>Top Board Score</span></div>
+          <div class="stat-tile"><strong>35 Max</strong><span>Students / Batch</span></div>
+          <div class="stat-tile"><strong>Weekly</strong><span>Mock Tests</span></div>
+          <div class="stat-tile"><strong>1-on-1</strong><span>Doubt Counters</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Popular Coaching Programs</h2>
+        <p>Tailored study plans for school boards and entrance preparation.</p>
+      </div>
+      <div class="grid-3">
+        <div class="course-card">
+          <div>
+            <span class="course-lvl">CLASS 9 &amp; 10</span>
+            <h3>Foundation Science &amp; Maths</h3>
+            <p>Complete NCERT mastery, concept building, sample paper practice, and weekly assessments.</p>
+          </div>
+          <div class="course-meta"><span>Duration: 10 Months</span><span>Morning / Evening</span></div>
+        </div>
+        <div class="course-card">
+          <div>
+            <span class="course-lvl">CLASS 11 &amp; 12</span>
+            <h3>Board + Physics, Chem, Maths</h3>
+            <p>In-depth derivation practice, numerical problem-solving, and board exam test series.</p>
+          </div>
+          <div class="course-meta"><span>Duration: 11 Months</span><span>Separate Batches</span></div>
+        </div>
+        <div class="course-card">
+          <div>
+            <span class="course-lvl">COMPETITIVE</span>
+            <h3>SSC / Railway / Police Prep</h3>
+            <p>Quantitative aptitude, reasoning, GS, and daily speed-test practice with printed sheets.</p>
+          </div>
+          <div class="course-meta"><span>Duration: 6 Months</span><span>Daily Practice</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="batches" style="background:#eef2ff;">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Upcoming Batch Schedule</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Batch Name</th>
+            <th>Class / Exam</th>
+            <th>Timing</th>
+            <th>Medium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sankalp Batch</td><td>Class 10 Board</td><td>7:00 AM – 9:00 AM</td><td>Hindi &amp; English</td></tr>
+          <tr><td>Udaan Batch</td><td>Class 12 PCM / PCB</td><td>3:30 PM – 6:00 PM</td><td>English / Bilingual</td></tr>
+          <tr><td>Lakshya Batch</td><td>SSC &amp; State Exams</td><td>9:30 AM – 12:00 PM</td><td>Bilingual</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="inquiry">
+    <div class="container">
+      <div class="inquiry-box">
+        <h2 style="margin-bottom:0.35rem;">Request a Free Demo Class</h2>
+        <p style="color:var(--muted); margin-bottom:1.2rem;">Enter student details and our counselor will call you with batch fees &amp; timings.</p>
+        <form id="coachForm">
+          <div class="form-row">
+            <input type="text" placeholder="Student Full Name" required />
+            <input type="tel" placeholder="Mobile / WhatsApp Number" required />
+          </div>
+          <div class="form-row">
+            <select>
+              <option>Class 9 &amp; 10 Foundation</option>
+              <option>Class 11 &amp; 12 Board</option>
+              <option>Competitive Exam Batch</option>
+            </select>
+            <select>
+              <option>Morning Batch</option>
+              <option>Evening Batch</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Book Free Demo Seat</button>
+          <div id="coachMsg" class="msg">Demo class inquiry submitted! Our team will contact you shortly (Demo Mode).</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Apex Academy Coaching Institute (Sample Portfolio Website) &middot; Built by Yuvaraj</div>
+  </footer>
+
+  <script>
+    document.getElementById("coachForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("coachMsg").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>

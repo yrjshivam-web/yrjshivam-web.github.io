@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronPulse Fitness Club | Strength, Cardio &amp; Personal Training</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #18181b;
+      --card: #27272a;
+      --lime: #84cc16;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    header { background: rgba(9,9,11,0.9); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; backdrop-filter: blur(8px); }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 0.95rem 0; }
+    .logo { font-weight: 900; font-size: 1.25rem; letter-spacing: 0.5px; }
+    .logo span { color: var(--lime); }
+    .nav-links { display: flex; gap: 1.5rem; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--lime); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.72rem 1.35rem; border-radius: 10px; font-weight: 700; border: none; cursor: pointer; }
+    .btn-lime { background: var(--lime); color: #09090b; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+
+    .hero {
+      padding: 4.2rem 0;
+      background: radial-gradient(circle at 80% 20%, rgba(132, 204, 22, 0.2), transparent 45%), var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.2rem; align-items: center; }
+    .badge { display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px; background: rgba(132, 204, 22, 0.16); color: var(--lime); font-size: 0.82rem; font-weight: 700; margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.12; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--lime); }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.7rem; max-width: 530px; }
+    .feature-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.6rem; display: grid; gap: 0.9rem; }
+    .feature-item { background: var(--card); border-radius: 12px; padding: 0.95rem 1.1rem; display: flex; justify-content: space-between; align-items: center; }
+    .feature-item span { color: var(--lime); font-weight: 700; }
+
+    section { padding: 3.6rem 0; }
+    .sec-head { text-align: center; margin-bottom: 2.2rem; }
+    .sec-head h2 { font-size: 1.9rem; margin-bottom: 0.35rem; }
+    .sec-head p { color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .plan {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.7rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem;
+    }
+    .plan.featured { border-color: var(--lime); background: linear-gradient(180deg, rgba(132,204,22,0.08), var(--surface)); }
+    .price { font-size: 2rem; font-weight: 900; color: var(--lime); margin: 0.4rem 0; }
+    .plan ul { list-style: none; display: grid; gap: 0.5rem; color: var(--muted); font-size: 0.92rem; }
+
+    .trial-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 2rem; max-width: 650px; margin: 0 auto; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 1rem; }
+    input, select { width: 100%; padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; }
+    .ok { display: none; margin-top: 0.9rem; padding: 0.8rem; border-radius: 10px; background: rgba(132,204,22,0.16); color: var(--lime); font-weight: 600; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 880px) {
+      .hero-grid, .grid-3, .form-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">IRON<span>PULSE</span></a>
+      <nav class="nav-links">
+        <a href="#plans">Membership</a>
+        <a href="#trial">Free Trial</a>
+      </nav>
+      <a href="#trial" class="btn btn-lime">Get 1-Day Pass</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">OPEN 5:30 AM – 10:30 PM</span>
+        <h1>Train Harder. Get Stronger at <span>IronPulse</span></h1>
+        <p>Full strength zone, cardio deck, certified floor trainers, and customized diet &amp; workout charts for every member.</p>
+        <div style="display:flex; gap:0.9rem; flex-wrap:wrap;">
+          <a href="#trial" class="btn btn-lime">Claim Free Trial Pass</a>
+          <a href="#plans" class="btn btn-outline">View Plans</a>
+        </div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-item"><strong>Strength &amp; Squat Racks</strong><span>Pro Zone</span></div>
+        <div class="feature-item"><strong>Treadmills &amp; Spin Bikes</strong><span>Cardio Floor</span></div>
+        <div class="feature-item"><strong>Certified Personal Trainers</strong><span>1-on-1 Guidance</span></div>
+        <div class="feature-item"><strong>AC Hall &amp; Locker Room</strong><span>Clean Facility</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Membership Plans</h2>
+        <p>Simple transparent pricing with zero hidden fees.</p>
+      </div>
+      <div class="grid-3">
+        <div class="plan">
+          <div>
+            <h3>Monthly</h3>
+            <div class="price">₹1,200</div>
+            <ul>
+              <li>✓ Full Gym &amp; Cardio Access</li>
+              <li>✓ General Trainer Support</li>
+              <li>✓ Locker Facility</li>
+            </ul>
+          </div>
+          <a href="#trial" class="btn btn-outline">Join Monthly</a>
+        </div>
+        <div class="plan featured">
+          <div>
+            <h3>Quarterly (Popular)</h3>
+            <div class="price">₹3,000</div>
+            <ul>
+              <li>✓ Full Gym &amp; Cardio Access</li>
+              <li>✓ Custom Diet &amp; Workout Chart</li>
+              <li>✓ Body Composition Check</li>
+            </ul>
+          </div>
+          <a href="#trial" class="btn btn-lime">Join Quarterly</a>
+        </div>
+        <div class="plan">
+          <div>
+            <h3>Annual</h3>
+            <div class="price">₹9,500</div>
+            <ul>
+              <li>✓ All Quarterly Benefits</li>
+              <li>✓ 1 Free Personal Training Week</li>
+              <li>✓ Freeze Membership Option</li>
+            </ul>
+          </div>
+          <a href="#trial" class="btn btn-outline">Join Annual</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trial" style="background:var(--surface);">
+    <div class="container">
+      <div class="trial-card">
+        <h2 style="margin-bottom:0.35rem;">Book Your Free Trial Workout</h2>
+        <p style="color:var(--muted); margin-bottom:1.2rem;">Visit the gym once, meet our trainers, and check out all equipment before joining.</p>
+        <form id="gymForm">
+          <div class="form-grid">
+            <input type="text" placeholder="Your Name" required />
+            <input type="tel" placeholder="Phone / WhatsApp Number" required />
+          </div>
+          <div class="form-grid">
+            <select>
+              <option>Weight Loss / Fat Burn</option>
+              <option>Muscle Gain &amp; Strength</option>
+              <option>General Fitness</option>
+            </select>
+            <select>
+              <option>Morning (5:30 AM – 11 AM)</option>
+              <option>Evening (4:00 PM – 10 PM)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-lime" style="width:100%;">Book Free Trial Pass</button>
+          <div id="gymOk" class="ok">Free trial pass booked! Show your name at reception (Demo Mode).</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">IronPulse Fitness Club (Sample Portfolio Website) &middot; Built by Yuvaraj</div>
+  </footer>
+
+  <script>
+    document.getElementById("gymForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("gymOk").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>

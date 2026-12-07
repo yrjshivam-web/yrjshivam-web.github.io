@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuvaraj Shivam | Web Designer &amp; Frontend Developer</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #0f2942 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 0;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.2px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.72rem 1.35rem; border-radius: 10px; font-weight: 600;
+      transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+      cursor: pointer; border: none; font-size: 0.95rem;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #059669); color: #042f2e; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 4.5rem 0 3.5rem; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 2.5rem; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.9rem; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.85rem; margin-bottom: 1.2rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin-bottom: 1rem; }
+    .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 580px; margin-bottom: 1.8rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .stats-card {
+      background: rgba(30, 41, 59, 0.75); border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.8rem; display: grid; gap: 1.1rem;
+    }
+    .stat-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); }
+    .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .stat-label { color: var(--muted); font-size: 0.92rem; }
+    .stat-val { font-weight: 700; color: var(--accent-2); }
+
+    /* Projects */
+    section { padding: 3.5rem 0; }
+    .sec-head { margin-bottom: 2rem; }
+    .sec-head h2 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+    .sec-head p { color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); }
+    .thumb {
+      height: 180px; padding: 1.25rem; display: flex; flex-direction: column;
+      justify-content: space-between; position: relative;
+    }
+    .thumb-clinic { background: linear-gradient(135deg, #0d9488, #0f766e); }
+    .thumb-coaching { background: linear-gradient(135deg, #4f46e5, #1d4ed8); }
+    .thumb-gym { background: linear-gradient(135deg, #18181b, #065f46); }
+    .thumb-tag {
+      align-self: flex-start; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;
+      padding: 0.28rem 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.18); color: #fff;
+    }
+    .thumb h3 { font-size: 1.3rem; color: #fff; }
+    .card-body { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .card-body p { color: var(--muted); font-size: 0.93rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .pill { font-size: 0.78rem; padding: 0.22rem 0.6rem; border-radius: 6px; background: var(--card); color: #cbd5e1; border: 1px solid var(--border); }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .service-box { background: rgba(30,41,59,0.55); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
+    .service-box h3 { font-size: 1.1rem; margin-bottom: 0.45rem; color: #e2e8f0; }
+    .service-box p { color: var(--muted); font-size: 0.92rem; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2.8rem; }
+      .grid-3, .services-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Yuvaraj<span>.web</span></a>
+      <nav class="nav-links">
+        <a href="#demos">Live Demos</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#demos" class="btn btn-primary">View Demo Sites</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">Available for Business Websites &amp; Landing Pages</div>
+        <h1>Clean, Fast &amp; Mobile-Ready <span>Business Websites</span></h1>
+        <p>I help clinics, coaching institutes, gyms, and local businesses get modern responsive websites with WhatsApp inquiry, Google Maps, gallery, and clean design.</p>
+        <div class="hero-actions">
+          <a href="#demos" class="btn btn-primary">Explore 3 Live Demos</a>
+          <a href="mailto:yuvarajshivam12@gmail.com" class="btn btn-outline">Email Me</a>
+        </div>
+      </div>
+      <div class="stats-card">
+        <div class="stat-row">
+          <span class="stat-label">Tech Stack</span>
+          <span class="stat-val">HTML5 · CSS3 · JS</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Mobile Friendly</span>
+          <span class="stat-val">100% Responsive</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Turnaround</span>
+          <span class="stat-val">2 – 4 Days</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Location</span>
+          <span class="stat-val">Uttar Pradesh, India</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="sec-head">
+        <h2>Sample Demo Websites</h2>
+        <p>Click any project below to preview the full live responsive website.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="thumb thumb-clinic">
+            <span class="thumb-tag">HEALTHCARE DEMO</span>
+            <h3>SmileCare Dental Clinic</h3>
+          </div>
+          <div class="card-body">
+            <div>
+              <p>Appointment booking form, doctor profile, dental treatments, patient FAQs, and clinic timings.</p>
+              <div class="pills" style="margin-top:0.8rem;">
+                <span class="pill">Responsive</span>
+                <span class="pill">Booking Form</span>
+                <span class="pill">FAQ</span>
+              </div>
+            </div>
+            <a href="./clinic/index.html" class="btn btn-primary">Open Clinic Demo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb thumb-coaching">
+            <span class="thumb-tag">EDUCATION DEMO</span>
+            <h3>Apex Academy Coaching</h3>
+          </div>
+          <div class="card-body">
+            <div>
+              <p>Course cards, batch schedule, student results, inquiry form, and mobile-first navigation.</p>
+              <div class="pills" style="margin-top:0.8rem;">
+                <span class="pill">Courses</span>
+                <span class="pill">Batch Table</span>
+                <span class="pill">Inquiry Form</span>
+              </div>
+            </div>
+            <a href="./coaching/index.html" class="btn btn-primary">Open Coaching Demo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb thumb-gym">
+            <span class="thumb-tag">FITNESS DEMO</span>
+            <h3>IronPulse Fitness Club</h3>
+          </div>
+          <div class="card-body">
+            <div>
+              <p>Membership pricing plans, trainer profiles, facility showcase, and free trial booking form.</p>
+              <div class="pills" style="margin-top:0.8rem;">
+                <span class="pill">Pricing Plans</span>
+                <span class="pill">Gallery</span>
+                <span class="pill">Trial Form</span>
+              </div>
+            </div>
+            <a href="./gym/index.html" class="btn btn-primary">Open Gym Demo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="sec-head">
+        <h2>What I Build</h2>
+        <p>Practical solutions tailored for local businesses and international clients.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-box">
+          <h3>Business Landing Pages</h3>
+          <p>High-clarity single-page websites with WhatsApp/contact forms, Google Maps location, and fast loading.</p>
+        </div>
+        <div class="service-box">
+          <h3>Multi-Page Websites</h3>
+          <p>Structured 3–5 page sites for clinics, schools, gyms, salons, and service agencies.</p>
+        </div>
+        <div class="service-box">
+          <h3>Excel &amp; Data Cleanup</h3>
+          <p>Clean formatted spreadsheets, billing trackers, and organized business data tables.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="text-align:center; padding-bottom: 4rem;">
+      <div class="stats-card" style="max-width: 680px; margin: 0 auto;">
+        <h2>Ready to Launch Your Website?</h2>
+        <p style="color:var(--muted);">Reach out via Fiverr or email to get a custom demo built for your business.</p>
+        <div>
+          <a href="mailto:yuvarajshivam12@gmail.com" class="btn btn-primary">yuvarajshivam12@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Yuvaraj Shivam · Web Design &amp; Frontend Development
+    </div>
+  </footer>
+</body>
+</html>
