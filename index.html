@@ -3,261 +3,470 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yuvaraj Shivam | Web Designer &amp; Frontend Developer</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'self' https://wa.me mailto:; base-uri 'self'; object-src 'none';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="Yuvaraj Shivam — Custom Responsive Business Websites, Landing Pages, and Excel/Data Solutions for Global and Indian Clients." />
+  <title>Yuvaraj Shivam Studio | Web Design &amp; Data Solutions</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
+      --bg: #040711;
+      --surface: #0b1120;
+      --card: #11192c;
+      --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-2: #38bdf8;
-      --border: rgba(148, 163, 184, 0.18);
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --violet: #a78bfa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #0f2942 0%, var(--bg) 55%);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(16, 185, 129, 0.14), transparent 40%),
+        radial-gradient(circle at 12% 35%, rgba(56, 189, 248, 0.12), transparent 42%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1120px, 92%); margin: 0 auto; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
 
-    /* Nav */
+    /* Navbar */
     header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(11, 17, 32, 0.82);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(4, 7, 17, 0.84);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 0;
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 0.95rem 0; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.2px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--sky));
+      color: #03151e; display: grid; place-items: center; font-weight: 900; font-size: 1rem;
     }
-    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.2px; }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 1.5rem; align-items: center; font-size: 0.95rem; color: var(--muted); }
+    .brand span.accent { color: var(--emerald); }
+    .nav-links { display: flex; gap: 1.6rem; color: var(--muted); font-size: 0.94rem; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+    .curr-toggle {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; font-size: 0.8rem; font-weight: 700;
+    }
+    .curr-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 0.32rem 0.7rem; border-radius: 999px; cursor: pointer; font-weight: 700; white-space: nowrap;
+    }
+    .curr-btn.active { background: var(--emerald); color: #022c22; }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.72rem 1.35rem; border-radius: 10px; font-weight: 600;
-      transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
-      cursor: pointer; border: none; font-size: 0.95rem;
+      padding: 0.76rem 1.4rem; border-radius: 11px; font-weight: 700; font-size: 0.94rem;
+      border: none; cursor: pointer; transition: transform 0.16s ease, opacity 0.16s ease;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), #059669); color: #042f2e; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-primary { background: linear-gradient(135deg, var(--emerald), #059669); color: #022c22; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--text); }
 
     /* Hero */
-    .hero { padding: 4.5rem 0 3.5rem; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 2.5rem; align-items: center; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.35rem 0.9rem; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.85rem; margin-bottom: 1.2rem;
+    .hero { padding: 4.5rem 0 3.5rem; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.38rem 0.95rem; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7; font-size: 0.82rem; font-weight: 700; margin-bottom: 1.2rem;
     }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin-bottom: 1rem; }
-    .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; color: transparent; }
-    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 580px; margin-bottom: 1.8rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-    .stats-card {
-      background: rgba(30, 41, 59, 0.75); border: 1px solid var(--border);
-      border-radius: 18px; padding: 1.8rem; display: grid; gap: 1.1rem;
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.35rem); line-height: 1.12; font-weight: 900; margin-bottom: 1.1rem; letter-spacing: -0.6px; }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--emerald), var(--sky), var(--violet));
+      -webkit-background-clip: text; color: transparent;
     }
-    .stat-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); }
-    .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .stat-label { color: var(--muted); font-size: 0.92rem; }
-    .stat-val { font-weight: 700; color: var(--accent-2); }
+    .hero p { color: var(--muted); font-size: 1.06rem; max-width: 580px; margin-bottom: 1.8rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1.6rem; }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 1.4rem; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; }
 
-    /* Projects */
-    section { padding: 3.5rem 0; }
-    .sec-head { margin-bottom: 2rem; }
-    .sec-head h2 { font-size: 1.85rem; margin-bottom: 0.4rem; }
-    .sec-head p { color: var(--muted); }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .hero-panel {
+      background: linear-gradient(160deg, rgba(17, 25, 44, 0.92), rgba(11, 17, 32, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 22px; padding: 1.8rem;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      display: grid; gap: 1rem;
+    }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+    .panel-head strong { font-size: 1rem; }
+    .sec-badge { font-size: 0.76rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--sky); font-weight: 700; }
+    .spec-row { display: flex; justify-content: space-between; font-size: 0.92rem; padding: 0.55rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.08); }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-row span { color: var(--muted); }
+    .spec-row strong { color: #e2e8f0; }
+
+    /* Sections */
+    section { padding: 3.8rem 0; }
+    .sec-title { margin-bottom: 2.2rem; }
+    .sec-title .eyebrow { font-size: 0.8rem; font-weight: 800; letter-spacing: 1.3px; color: var(--emerald); text-transform: uppercase; margin-bottom: 0.35rem; }
+    .sec-title h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 0.4rem; }
+    .sec-title p { color: var(--muted); max-width: 640px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.45rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); }
-    .thumb {
-      height: 180px; padding: 1.25rem; display: flex; flex-direction: column;
-      justify-content: space-between; position: relative;
-    }
-    .thumb-clinic { background: linear-gradient(135deg, #0d9488, #0f766e); }
-    .thumb-coaching { background: linear-gradient(135deg, #4f46e5, #1d4ed8); }
-    .thumb-gym { background: linear-gradient(135deg, #18181b, #065f46); }
-    .thumb-tag {
-      align-self: flex-start; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;
-      padding: 0.28rem 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.18); color: #fff;
-    }
-    .thumb h3 { font-size: 1.3rem; color: #fff; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.42); }
+    .demo-banner { height: 175px; padding: 1.3rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .b-clinic { background: linear-gradient(135deg, #0d9488, #0f766e); }
+    .b-coach { background: linear-gradient(135deg, #4f46e5, #312e81); }
+    .b-gym { background: linear-gradient(135deg, #18181b, #14532d); }
+    .b-tag { align-self: flex-start; font-size: 0.74rem; font-weight: 800; padding: 0.26rem 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.18); }
+    .demo-banner h3 { font-size: 1.28rem; }
     .card-body { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-    .card-body p { color: var(--muted); font-size: 0.93rem; }
-    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .pill { font-size: 0.78rem; padding: 0.22rem 0.6rem; border-radius: 6px; background: var(--card); color: #cbd5e1; border: 1px solid var(--border); }
+    .card-body p { color: var(--muted); font-size: 0.92rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .chip { font-size: 0.76rem; padding: 0.22rem 0.58rem; border-radius: 6px; background: var(--card); border: 1px solid var(--border); color: #cbd5e1; }
 
-    /* Services */
-    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-    .service-box { background: rgba(30,41,59,0.55); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
-    .service-box h3 { font-size: 1.1rem; margin-bottom: 0.45rem; color: #e2e8f0; }
-    .service-box p { color: var(--muted); font-size: 0.92rem; }
+    /* Pricing */
+    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.3rem; }
+    .price-card.featured { border-color: rgba(16, 185, 129, 0.55); background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--surface)); }
+    .price-val { font-size: 2.1rem; font-weight: 900; color: var(--emerald); margin: 0.4rem 0; }
+    .price-list { list-style: none; display: grid; gap: 0.55rem; color: #cbd5e1; font-size: 0.92rem; }
 
-    footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    /* Security + Process */
+    .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem; }
+    .info-box .num { font-size: 0.8rem; font-weight: 800; color: var(--sky); margin-bottom: 0.45rem; }
+    .info-box h3 { font-size: 1.06rem; margin-bottom: 0.4rem; }
+    .info-box p { color: var(--muted); font-size: 0.9rem; }
 
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding-top: 2.8rem; }
-      .grid-3, .services-grid { grid-template-columns: 1fr; }
+    /* Booking Form */
+    .booking-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 2rem; align-items: start; }
+    .form-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.35rem; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 0.75rem 0.9rem; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      font-family: inherit; font-size: 0.94rem;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--emerald); }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.5rem; }
+    .status-note { display: none; margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; font-size: 0.9rem; font-weight: 600; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    @media (max-width: 920px) {
+      .hero, .grid-3, .grid-4, .booking-grid, .form-row { grid-template-columns: 1fr; }
+      .hero > *, .hero-panel, .booking-grid > * { min-width: 0; }
       .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .nav-cta { display: none; }
+      .hero { padding-top: 2.6rem; }
+      .hero-panel, .form-panel { padding: 1.25rem; }
+      .spec-row { gap: 0.75rem; font-size: 0.86rem; }
+      .spec-row strong { text-align: right; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a href="#" class="brand">Yuvaraj<span>.web</span></a>
+      <a href="#" class="brand">
+        <span class="brand-mark">YS</span>
+        <span>Yuvaraj<span class="accent">.studio</span></span>
+      </a>
       <nav class="nav-links">
         <a href="#demos">Live Demos</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#security">Security</a>
+        <a href="#book">Book Project</a>
       </nav>
-      <a href="#demos" class="btn btn-primary">View Demo Sites</a>
+      <div class="nav-actions">
+        <div class="curr-toggle" role="group" aria-label="Currency selector">
+          <button type="button" class="curr-btn active" data-curr="INR">₹ INR</button>
+          <button type="button" class="curr-btn" data-curr="USD">$ USD</button>
+        </div>
+        <a href="#book" class="btn btn-primary nav-cta">Book Appointment</a>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
       <div>
-        <div class="badge">Available for Business Websites &amp; Landing Pages</div>
-        <h1>Clean, Fast &amp; Mobile-Ready <span>Business Websites</span></h1>
-        <p>I help clinics, coaching institutes, gyms, and local businesses get modern responsive websites with WhatsApp inquiry, Google Maps, gallery, and clean design.</p>
-        <div class="hero-actions">
-          <a href="#demos" class="btn btn-primary">Explore 3 Live Demos</a>
-          <a href="mailto:yuvarajshivam12@gmail.com" class="btn btn-outline">Email Me</a>
+        <div class="pill"><span class="dot"></span> AVAILABLE FOR GLOBAL &amp; INDIAN CLIENTS</div>
+        <h1>Fast, Secure Websites &amp; <span>Data Solutions</span> Built to Convert</h1>
+        <p>We design clean, mobile-first business websites, landing pages, and organized Excel workflows—delivered fast with transparent pricing and zero monthly lock-in.</p>
+        <div class="hero-cta">
+          <a href="#book" class="btn btn-primary">Book Free Consultation</a>
+          <a href="#demos" class="btn btn-secondary">Explore Live Demos</a>
+        </div>
+        <div class="trust-strip">
+          <span>✓ HTTPS &amp; Static Security</span>
+          <span>✓ Mobile + Desktop Tested</span>
+          <span>✓ Free Preview Before Payment</span>
         </div>
       </div>
-      <div class="stats-card">
-        <div class="stat-row">
-          <span class="stat-label">Tech Stack</span>
-          <span class="stat-val">HTML5 · CSS3 · JS</span>
+
+      <aside class="hero-panel">
+        <div class="panel-head">
+          <strong>Studio Overview</strong>
+          <span class="sec-badge">HTTPS SECURED</span>
         </div>
-        <div class="stat-row">
-          <span class="stat-label">Mobile Friendly</span>
-          <span class="stat-val">100% Responsive</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-label">Turnaround</span>
-          <span class="stat-val">2 – 4 Days</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-label">Location</span>
-          <span class="stat-val">Uttar Pradesh, India</span>
-        </div>
-      </div>
+        <div class="spec-row"><span>Lead Designer</span><strong>Yuvaraj Shivam</strong></div>
+        <div class="spec-row"><span>Core Stack</span><strong>HTML5 · CSS3 · Tailwind · JS</strong></div>
+        <div class="spec-row"><span>Data Services</span><strong>Excel · Sheets · Cleanup</strong></div>
+        <div class="spec-row"><span>Delivery Speed</span><strong>2 – 5 Business Days</strong></div>
+        <div class="spec-row"><span>Trusted Marketplace</span><strong><a href="https://www.fiverr.com/yrjshivam_web" target="_blank" rel="noopener noreferrer" style="color:var(--sky);">Verified Fiverr Profile →</a></strong></div>
+      </aside>
     </section>
 
     <section id="demos">
-      <div class="sec-head">
-        <h2>Sample Demo Websites</h2>
-        <p>Click any project below to preview the full live responsive website.</p>
+      <div class="sec-title">
+        <div class="eyebrow">PORTFOLIO SAMPLES</div>
+        <h2>Live Interactive Demo Websites</h2>
+        <p>Test our work directly in your browser across mobile and desktop screens.</p>
       </div>
       <div class="grid-3">
         <article class="card">
-          <div class="thumb thumb-clinic">
-            <span class="thumb-tag">HEALTHCARE DEMO</span>
+          <div class="demo-banner b-clinic">
+            <span class="b-tag">HEALTHCARE DEMO</span>
             <h3>SmileCare Dental Clinic</h3>
           </div>
           <div class="card-body">
             <div>
-              <p>Appointment booking form, doctor profile, dental treatments, patient FAQs, and clinic timings.</p>
-              <div class="pills" style="margin-top:0.8rem;">
-                <span class="pill">Responsive</span>
-                <span class="pill">Booking Form</span>
-                <span class="pill">FAQ</span>
-              </div>
+              <p>Patient-ready clinic website featuring treatment cards, doctor credentials, appointment form, and interactive FAQs.</p>
+              <div class="chips"><span class="chip">Responsive</span><span class="chip">Booking Form</span><span class="chip">FAQ</span></div>
             </div>
-            <a href="./clinic/index.html" class="btn btn-primary">Open Clinic Demo</a>
+            <a href="./clinic/index.html" class="btn btn-primary">Open Live Demo</a>
           </div>
         </article>
 
         <article class="card">
-          <div class="thumb thumb-coaching">
-            <span class="thumb-tag">EDUCATION DEMO</span>
+          <div class="demo-banner b-coach">
+            <span class="b-tag">EDUCATION DEMO</span>
             <h3>Apex Academy Coaching</h3>
           </div>
           <div class="card-body">
             <div>
-              <p>Course cards, batch schedule, student results, inquiry form, and mobile-first navigation.</p>
-              <div class="pills" style="margin-top:0.8rem;">
-                <span class="pill">Courses</span>
-                <span class="pill">Batch Table</span>
-                <span class="pill">Inquiry Form</span>
-              </div>
+              <p>Structured education landing page with course programs, batch schedule table, academic highlights, and admission form.</p>
+              <div class="chips"><span class="chip">Courses</span><span class="chip">Schedule Table</span><span class="chip">Lead Form</span></div>
             </div>
-            <a href="./coaching/index.html" class="btn btn-primary">Open Coaching Demo</a>
+            <a href="./coaching/index.html" class="btn btn-primary">Open Live Demo</a>
           </div>
         </article>
 
         <article class="card">
-          <div class="thumb thumb-gym">
-            <span class="thumb-tag">FITNESS DEMO</span>
+          <div class="demo-banner b-gym">
+            <span class="b-tag">FITNESS DEMO</span>
             <h3>IronPulse Fitness Club</h3>
           </div>
           <div class="card-body">
             <div>
-              <p>Membership pricing plans, trainer profiles, facility showcase, and free trial booking form.</p>
-              <div class="pills" style="margin-top:0.8rem;">
-                <span class="pill">Pricing Plans</span>
-                <span class="pill">Gallery</span>
-                <span class="pill">Trial Form</span>
-              </div>
+              <p>Modern dark-theme fitness brand site with membership pricing cards, facility highlights, and free trial pass booking.</p>
+              <div class="chips"><span class="chip">Pricing Cards</span><span class="chip">Dark UI</span><span class="chip">Trial Form</span></div>
             </div>
-            <a href="./gym/index.html" class="btn btn-primary">Open Gym Demo</a>
+            <a href="./gym/index.html" class="btn btn-primary">Open Live Demo</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="services">
-      <div class="sec-head">
-        <h2>What I Build</h2>
-        <p>Practical solutions tailored for local businesses and international clients.</p>
+    <section id="pricing">
+      <div class="sec-title">
+        <div class="eyebrow">TRANSPARENT PACKAGES</div>
+        <h2>Simple, One-Time Pricing</h2>
+        <p>Switch between Indian Rupees (₹) and US Dollars ($) at the top. No hidden monthly fees.</p>
       </div>
-      <div class="services-grid">
-        <div class="service-box">
-          <h3>Business Landing Pages</h3>
-          <p>High-clarity single-page websites with WhatsApp/contact forms, Google Maps location, and fast loading.</p>
+      <div class="grid-3">
+        <div class="price-card">
+          <div>
+            <h3>Starter Landing Page</h3>
+            <div class="price-val" data-inr="₹1,500" data-usd="$80">₹1,500</div>
+            <ul class="price-list">
+              <li>✓ Clean 1-Page Responsive Site</li>
+              <li>✓ Mobile &amp; Desktop Tested</li>
+              <li>✓ WhatsApp / Contact Form</li>
+              <li>✓ Free Static Hosting Setup</li>
+            </ul>
+          </div>
+          <a href="#book" class="btn btn-secondary">Select Starter</a>
         </div>
-        <div class="service-box">
-          <h3>Multi-Page Websites</h3>
-          <p>Structured 3–5 page sites for clinics, schools, gyms, salons, and service agencies.</p>
+
+        <div class="price-card featured">
+          <div>
+            <h3>Business Website (Popular)</h3>
+            <div class="price-val" data-inr="₹3,000" data-usd="$130">₹3,000</div>
+            <ul class="price-list">
+              <li>✓ Up to 3 Custom Pages</li>
+              <li>✓ Google Maps &amp; Photo Gallery</li>
+              <li>✓ Speed &amp; SEO-Friendly Structure</li>
+              <li>✓ 4 Revisions &amp; Priority Support</li>
+            </ul>
+          </div>
+          <a href="#book" class="btn btn-primary">Book Business Site</a>
         </div>
-        <div class="service-box">
-          <h3>Excel &amp; Data Cleanup</h3>
-          <p>Clean formatted spreadsheets, billing trackers, and organized business data tables.</p>
+
+        <div class="price-card">
+          <div>
+            <h3>Full Multi-Page / Data</h3>
+            <div class="price-val" data-inr="₹5,000" data-usd="$200">₹5,000</div>
+            <ul class="price-list">
+              <li>✓ Up to 5 Custom Pages</li>
+              <li>✓ Custom Animations &amp; FAQ</li>
+              <li>✓ Excel / Sheets Data Setup</li>
+              <li>✓ Domain &amp; Hosting Assistance</li>
+            </ul>
+          </div>
+          <a href="#book" class="btn btn-secondary">Select Full Package</a>
         </div>
       </div>
     </section>
 
-    <section id="contact" style="text-align:center; padding-bottom: 4rem;">
-      <div class="stats-card" style="max-width: 680px; margin: 0 auto;">
-        <h2>Ready to Launch Your Website?</h2>
-        <p style="color:var(--muted);">Reach out via Fiverr or email to get a custom demo built for your business.</p>
-        <div>
-          <a href="mailto:yuvarajshivam12@gmail.com" class="btn btn-primary">yuvarajshivam12@gmail.com</a>
+    <section id="security">
+      <div class="sec-title">
+        <div class="eyebrow">SECURITY &amp; WORKFLOW</div>
+        <h2>Engineered for Speed &amp; Strong Security</h2>
+        <p>Every project follows clean static-first architecture so your site stays fast and protected.</p>
+      </div>
+      <div class="grid-4">
+        <div class="info-box">
+          <div class="num">01 · ENCRYPTION</div>
+          <h3>HTTPS / TLS Always On</h3>
+          <p>Served exclusively over encrypted HTTPS connections with strict referrer protection.</p>
         </div>
+        <div class="info-box">
+          <div class="num">02 · ZERO DB RISK</div>
+          <h3>No Vulnerable Server DB</h3>
+          <p>Clean static frontend code eliminates common SQL injection and CMS plugin exploits.</p>
+        </div>
+        <div class="info-box">
+          <div class="num">03 · CSP HARDENED</div>
+          <h3>Content Security Policy</h3>
+          <p>Strict CSP rules block unauthorized external scripts and protect visitor interactions.</p>
+        </div>
+        <div class="info-box">
+          <div class="num">04 · SAFE DELIVERY</div>
+          <h3>Preview Before Payment</h3>
+          <p>Review your working website preview before final handover or order completion.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="booking-grid">
+        <div>
+          <div class="sec-title" style="margin-bottom:1.2rem;">
+            <div class="eyebrow">BOOK AN APPOINTMENT</div>
+            <h2>Start Your Project Today</h2>
+            <p>Fill out your project details or preferred callback slot. We reply quickly via email or Fiverr.</p>
+          </div>
+          <div class="info-box" style="margin-bottom:1rem;">
+            <h3>Direct Email</h3>
+            <p style="margin-top:0.25rem;"><a href="mailto:yuvarajshivam12@gmail.com" style="color:var(--sky); font-weight:600;">yuvarajshivam12@gmail.com</a></p>
+          </div>
+          <div class="info-box">
+            <h3>Order Safely via Fiverr Escrow</h3>
+            <p style="margin-top:0.25rem; margin-bottom:0.8rem;">Prefer international card/PayPal escrow protection? Place an order directly on our verified Fiverr profile.</p>
+            <a href="https://www.fiverr.com/yrjshivam_web" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit Fiverr Profile</a>
+          </div>
+        </div>
+
+        <form class="form-panel" id="projectForm">
+          <!-- Honeypot anti-spam trap -->
+          <input type="text" id="website_hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form-row">
+            <div class="field">
+              <label for="cname">Your Name *</label>
+              <input id="cname" type="text" maxlength="80" placeholder="Enter your full name" required />
+            </div>
+            <div class="field">
+              <label for="cbiz">Business / Clinic / Brand</label>
+              <input id="cbiz" type="text" maxlength="100" placeholder="e.g. Apex Academy" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="cservice">Service Needed *</label>
+              <select id="cservice">
+                <option>Starter Landing Page</option>
+                <option>Business Website (3 Pages)</option>
+                <option>Multi-Page Website (5 Pages)</option>
+                <option>Excel / Google Sheets Cleanup</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cdate">Preferred Date / Slot</label>
+              <input id="cdate" type="date" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="cmsg">Project Details *</label>
+            <textarea id="cmsg" rows="4" maxlength="800" placeholder="Describe pages, features, or goals..." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Request via Email</button>
+          </div>
+          <div id="formStatus" class="status-note"></div>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      &copy; 2026 Yuvaraj Shivam · Web Design &amp; Frontend Development
-    </div>
+  <footer class="container">
+    <span>&copy; 2026 Yuvaraj Shivam Studio · Web Design &amp; Data Solutions</span>
+    <span>HTTPS · Static CSP Protected · India &amp; Global</span>
   </footer>
+
+  <script>
+    (function () {
+      const currBtns = document.querySelectorAll(".curr-btn");
+      const priceEls = document.querySelectorAll(".price-val");
+      currBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const c = btn.getAttribute("data-curr");
+          priceEls.forEach(function (el) {
+            el.textContent = c === "USD" ? el.getAttribute("data-usd") : el.getAttribute("data-inr");
+          });
+        });
+      });
+
+      const form = document.getElementById("projectForm");
+      const statusEl = document.getElementById("formStatus");
+      function clean(s) {
+        return String(s || "").replace(/[<>]/g, "").trim();
+      }
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (document.getElementById("website_hp").value !== "") { return; }
+        const name = clean(document.getElementById("cname").value);
+        const biz = clean(document.getElementById("cbiz").value) || "Not specified";
+        const srv = clean(document.getElementById("cservice").value);
+        const dt = clean(document.getElementById("cdate").value) || "Flexible";
+        const msg = clean(document.getElementById("cmsg").value);
+
+        const subject = encodeURIComponent("New Project Inquiry: " + srv + " (" + name + ")");
+        const body = encodeURIComponent(
+          "Name: " + name + "\n" +
+          "Business: " + biz + "\n" +
+          "Service: " + srv + "\n" +
+          "Preferred Date: " + dt + "\n\n" +
+          "Project Details:\n" + msg
+        );
+        statusEl.style.display = "block";
+        statusEl.textContent = "Opening your email app with your request details ready to send to yuvarajshivam12@gmail.com.";
+        window.location.href = "mailto:yuvarajshivam12@gmail.com?subject=" + subject + "&body=" + body;
+      });
+    })();
+  </script>
 </body>
 </html>
