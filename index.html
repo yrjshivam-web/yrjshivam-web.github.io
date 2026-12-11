@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'self' https://wa.me mailto:; base-uri 'self'; object-src 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="description" content="Yuvaraj Shivam — Custom Responsive Business Websites, Landing Pages, and Excel/Data Solutions for Global and Indian Clients." />
-  <title>Yuvaraj Shivam Studio | Web Design &amp; Data Solutions</title>
+  <meta name="description" content="Yuvaraj Shivam Studio — Custom Responsive Business Websites, Interactive Landing Pages, and Excel/Data Automation for Global & Indian Clients." />
+  <title>Yuvaraj Shivam Studio | Web Engineering &amp; Data Solutions</title>
   <style>
     :root {
-      --bg: #040711;
+      --bg: #030712;
       --surface: #0b1120;
-      --card: #11192c;
+      --surface-2: #11192c;
       --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -20,158 +20,211 @@
       --violet: #a78bfa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 85% 8%, rgba(16, 185, 129, 0.14), transparent 40%),
-        radial-gradient(circle at 12% 35%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 6%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 10% 30%, rgba(56, 189, 248, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 80%, rgba(167, 139, 250, 0.08), transparent 40%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1160px, 92%); margin: 0 auto; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
 
     /* Navbar */
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(4, 7, 17, 0.84);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(3, 7, 18, 0.86);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; padding: 0.95rem 0; gap: 1rem; }
-    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.2px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 0; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1.15rem; }
     .brand-mark {
       width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, var(--emerald), var(--sky));
-      color: #03151e; display: grid; place-items: center; font-weight: 900; font-size: 1rem;
+      color: #03151e; display: grid; place-items: center; font-weight: 900; font-size: 0.98rem;
     }
     .brand span.accent { color: var(--emerald); }
-    .nav-links { display: flex; gap: 1.6rem; color: var(--muted); font-size: 0.94rem; font-weight: 500; }
+    .nav-links { display: flex; gap: 1.45rem; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
-    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-actions { display: flex; align-items: center; gap: 0.7rem; }
 
     .curr-toggle {
       display: inline-flex; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 999px; padding: 3px; font-size: 0.8rem; font-weight: 700;
+      border-radius: 999px; padding: 3px; font-size: 0.78rem; font-weight: 700;
     }
     .curr-btn {
       border: none; background: transparent; color: var(--muted);
-      padding: 0.32rem 0.7rem; border-radius: 999px; cursor: pointer; font-weight: 700; white-space: nowrap;
+      padding: 0.3rem 0.68rem; border-radius: 999px; cursor: pointer; font-weight: 700; white-space: nowrap;
     }
     .curr-btn.active { background: var(--emerald); color: #022c22; }
 
+    .menu-btn {
+      display: none; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 1.2rem;
+    }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 0.6rem; padding: 0.85rem 4% 1.1rem;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { padding: 0.45rem 0; color: #cbd5e1; font-weight: 600; border-bottom: 1px solid rgba(148,163,184,0.08); }
+
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.76rem 1.4rem; border-radius: 11px; font-weight: 700; font-size: 0.94rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.75rem 1.35rem; border-radius: 11px; font-weight: 700; font-size: 0.93rem;
       border: none; cursor: pointer; transition: transform 0.16s ease, opacity 0.16s ease;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary { background: linear-gradient(135deg, var(--emerald), #059669); color: #022c22; }
-    .btn-secondary { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--text); }
+    .btn-secondary { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text); }
 
     /* Hero */
-    .hero { padding: 4.5rem 0 3.5rem; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: center; }
+    .hero { padding: 4.2rem 0 3rem; display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 2.4rem; align-items: center; }
     .pill {
-      display: inline-flex; align-items: center; gap: 0.55rem;
-      padding: 0.38rem 0.95rem; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7; font-size: 0.82rem; font-weight: 700; margin-bottom: 1.2rem;
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.36rem 0.92rem; border-radius: 999px;
+      background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35);
+      color: #6ee7b7; font-size: 0.8rem; font-weight: 700; margin-bottom: 1.15rem;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
-    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.35rem); line-height: 1.12; font-weight: 900; margin-bottom: 1.1rem; letter-spacing: -0.6px; }
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--emerald), var(--sky), var(--violet));
-      -webkit-background-clip: text; color: transparent;
-    }
-    .hero p { color: var(--muted); font-size: 1.06rem; max-width: 580px; margin-bottom: 1.8rem; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1.6rem; }
-    .trust-strip { display: flex; flex-wrap: wrap; gap: 1.4rem; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; }
+    .hero h1 { font-size: clamp(2.05rem, 4.1vw, 3.3rem); line-height: 1.12; font-weight: 900; margin-bottom: 1rem; letter-spacing: -0.6px; }
+    .hero h1 span { background: linear-gradient(90deg, var(--emerald), var(--sky), var(--violet)); -webkit-background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); font-size: 1.04rem; max-width: 580px; margin-bottom: 1.65rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.5rem; }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 1.25rem; color: #cbd5e1; font-size: 0.87rem; font-weight: 600; }
 
     .hero-panel {
-      background: linear-gradient(160deg, rgba(17, 25, 44, 0.92), rgba(11, 17, 32, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 22px; padding: 1.8rem;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
-      display: grid; gap: 1rem;
+      background: linear-gradient(160deg, rgba(17,25,44,0.94), rgba(11,17,32,0.96));
+      border: 1px solid rgba(56,189,248,0.26); border-radius: 22px; padding: 1.7rem;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.55); display: grid; gap: 0.9rem;
     }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
-    .panel-head strong { font-size: 1rem; }
-    .sec-badge { font-size: 0.76rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--sky); font-weight: 700; }
-    .spec-row { display: flex; justify-content: space-between; font-size: 0.92rem; padding: 0.55rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.08); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    .sec-badge { font-size: 0.74rem; padding: 0.24rem 0.65rem; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--sky); font-weight: 700; }
+    .spec-row { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.9rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(148,163,184,0.08); }
     .spec-row:last-child { border-bottom: none; }
     .spec-row span { color: var(--muted); }
-    .spec-row strong { color: #e2e8f0; }
+    .spec-row strong { color: #e2e8f0; text-align: right; }
 
     /* Sections */
-    section { padding: 3.8rem 0; }
-    .sec-title { margin-bottom: 2.2rem; }
-    .sec-title .eyebrow { font-size: 0.8rem; font-weight: 800; letter-spacing: 1.3px; color: var(--emerald); text-transform: uppercase; margin-bottom: 0.35rem; }
-    .sec-title h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 0.4rem; }
-    .sec-title p { color: var(--muted); max-width: 640px; }
+    section { padding: 3.6rem 0; }
+    .sec-title { margin-bottom: 2rem; }
+    .eyebrow { font-size: 0.78rem; font-weight: 800; letter-spacing: 1.3px; color: var(--emerald); text-transform: uppercase; margin-bottom: 0.35rem; }
+    .sec-title h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 0.4rem; }
+    .sec-title p { color: var(--muted); max-width: 650px; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.45rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+
+    /* Filter Tabs */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .f-btn {
+      padding: 0.48rem 1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .f-btn.active { background: var(--sky); color: #03151e; border-color: var(--sky); }
+
+    /* Cards */
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
       overflow: hidden; display: flex; flex-direction: column;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.42); }
-    .demo-banner { height: 175px; padding: 1.3rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(56,189,248,0.44); }
+    .demo-banner { height: 170px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
     .b-clinic { background: linear-gradient(135deg, #0d9488, #0f766e); }
     .b-coach { background: linear-gradient(135deg, #4f46e5, #312e81); }
     .b-gym { background: linear-gradient(135deg, #18181b, #14532d); }
-    .b-tag { align-self: flex-start; font-size: 0.74rem; font-weight: 800; padding: 0.26rem 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.18); }
-    .demo-banner h3 { font-size: 1.28rem; }
-    .card-body { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-    .card-body p { color: var(--muted); font-size: 0.92rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
-    .chip { font-size: 0.76rem; padding: 0.22rem 0.58rem; border-radius: 6px; background: var(--card); border: 1px solid var(--border); color: #cbd5e1; }
+    .b-tag { align-self: flex-start; font-size: 0.72rem; font-weight: 800; padding: 0.24rem 0.68rem; border-radius: 999px; background: rgba(255,255,255,0.18); }
+    .demo-banner h3 { font-size: 1.25rem; }
+    .card-body { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .card-body p { color: var(--muted); font-size: 0.91rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+    .chip { font-size: 0.75rem; padding: 0.2rem 0.56rem; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: #cbd5e1; }
 
-    /* Pricing */
-    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.3rem; }
-    .price-card.featured { border-color: rgba(16, 185, 129, 0.55); background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--surface)); }
-    .price-val { font-size: 2.1rem; font-weight: 900; color: var(--emerald); margin: 0.4rem 0; }
-    .price-list { list-style: none; display: grid; gap: 0.55rem; color: #cbd5e1; font-size: 0.92rem; }
+    /* Interactive Excel Demo Sandbox */
+    .sandbox-card {
+      background: var(--surface); border: 1px solid rgba(16,185,129,0.35);
+      border-radius: 20px; padding: 1.6rem; overflow: hidden;
+    }
+    .sandbox-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem; }
+    .tbl-scroll { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table.demo-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+    .demo-tbl th, .demo-tbl td { padding: 0.7rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); }
+    .demo-tbl th { background: var(--surface-2); color: #cbd5e1; }
+    .bad-tag { background: rgba(239,68,68,0.16); color: #fca5a5; padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .ok-tag { background: rgba(16,185,129,0.16); color: #6ee7b7; padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
 
-    /* Security + Process */
-    .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem; }
-    .info-box .num { font-size: 0.8rem; font-weight: 800; color: var(--sky); margin-bottom: 0.45rem; }
-    .info-box h3 { font-size: 1.06rem; margin-bottom: 0.4rem; }
-    .info-box p { color: var(--muted); font-size: 0.9rem; }
+    /* Interactive Cost Estimator */
+    .est-box {
+      background: linear-gradient(160deg, var(--surface), #0d162a);
+      border: 1px solid rgba(56,189,248,0.28); border-radius: 22px; padding: 1.85rem;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.8rem; align-items: center;
+    }
+    .opt-group { margin-bottom: 1.1rem; }
+    .opt-group label { display: block; font-size: 0.86rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.5rem; }
+    .opt-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .opt-pill {
+      padding: 0.45rem 0.9rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .opt-pill.selected { background: rgba(16,185,129,0.16); border-color: var(--emerald); color: #6ee7b7; }
+    .est-result {
+      background: rgba(3, 7, 18, 0.75); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem; text-align: center; display: grid; gap: 0.75rem;
+    }
+    .est-price { font-size: 2.5rem; font-weight: 900; color: var(--emerald); line-height: 1.1; }
+
+    /* Pricing & Info */
+    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.7rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; }
+    .price-card.featured { border-color: rgba(16,185,129,0.55); background: linear-gradient(180deg, rgba(16,185,129,0.08), var(--surface)); }
+    .price-val { font-size: 2.05rem; font-weight: 900; color: var(--emerald); margin: 0.35rem 0; }
+    .price-list { list-style: none; display: grid; gap: 0.5rem; color: #cbd5e1; font-size: 0.9rem; }
+
+    .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem; }
+    .info-box .num { font-size: 0.78rem; font-weight: 800; color: var(--sky); margin-bottom: 0.4rem; }
+    .info-box h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .info-box p { color: var(--muted); font-size: 0.89rem; }
+
+    /* FAQ */
+    .faq-grid { max-width: 840px; display: grid; gap: 0.85rem; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.25rem; }
+    .faq-q { display: flex; justify-content: space-between; align-items: center; font-weight: 700; cursor: pointer; gap: 1rem; }
+    .faq-a { display: none; color: var(--muted); font-size: 0.92rem; margin-top: 0.6rem; }
+    .faq-item.open .faq-a { display: block; }
 
     /* Booking Form */
     .booking-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 2rem; align-items: start; }
-    .form-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 2rem; }
+    .form-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 1.85rem; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
     .field { margin-bottom: 1rem; }
-    .field label { display: block; font-size: 0.86rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.35rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.35rem; }
     .field input, .field select, .field textarea {
-      width: 100%; padding: 0.75rem 0.9rem; border-radius: 10px;
-      background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      font-family: inherit; font-size: 0.94rem;
+      width: 100%; padding: 0.74rem 0.9rem; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: inherit; font-size: 0.93rem;
     }
     .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--emerald); }
     .hp-field { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
-    .form-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.5rem; }
-    .status-note { display: none; margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; font-size: 0.9rem; font-weight: 600; }
+    .status-note { display: none; margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); color: #6ee7b7; font-size: 0.89rem; font-weight: 600; }
 
-    footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: 0.87rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
     @media (max-width: 920px) {
-      .hero, .grid-3, .grid-4, .booking-grid, .form-row { grid-template-columns: 1fr; }
-      .hero > *, .hero-panel, .booking-grid > * { min-width: 0; }
+      .hero, .grid-3, .grid-4, .grid-2, .est-box, .booking-grid, .form-row { grid-template-columns: 1fr; }
+      .hero > *, .hero-panel, .booking-grid > *, .est-box > * { min-width: 0; }
       .nav-links { display: none; }
+      .menu-btn { display: grid; place-items: center; }
     }
     @media (max-width: 560px) {
       .nav-cta { display: none; }
-      .hero { padding-top: 2.6rem; }
-      .hero-panel, .form-panel { padding: 1.25rem; }
-      .spec-row { gap: 0.75rem; font-size: 0.86rem; }
-      .spec-row strong { text-align: right; }
+      .hero { padding-top: 2.5rem; }
+      .hero-panel, .form-panel, .est-box, .sandbox-card { padding: 1.25rem; }
+      .spec-row { font-size: 0.85rem; }
     }
   </style>
 </head>
@@ -184,17 +237,28 @@
       </a>
       <nav class="nav-links">
         <a href="#demos">Live Demos</a>
+        <a href="#estimator">Estimator</a>
         <a href="#pricing">Pricing</a>
         <a href="#security">Security</a>
-        <a href="#book">Book Project</a>
+        <a href="#faq">FAQ</a>
+        <a href="#book">Contact</a>
       </nav>
       <div class="nav-actions">
         <div class="curr-toggle" role="group" aria-label="Currency selector">
           <button type="button" class="curr-btn active" data-curr="INR">₹ INR</button>
           <button type="button" class="curr-btn" data-curr="USD">$ USD</button>
         </div>
-        <a href="#book" class="btn btn-primary nav-cta">Book Appointment</a>
+        <a href="#book" class="btn btn-primary nav-cta">Book Project</a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle Menu">&#9776;</button>
       </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#demos">Live Demos</a>
+      <a href="#estimator">Project Estimator</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+      <a href="#book">Book Project</a>
     </div>
   </header>
 
@@ -202,8 +266,8 @@
     <section class="hero">
       <div>
         <div class="pill"><span class="dot"></span> AVAILABLE FOR GLOBAL &amp; INDIAN CLIENTS</div>
-        <h1>Fast, Secure Websites &amp; <span>Data Solutions</span> Built to Convert</h1>
-        <p>We design clean, mobile-first business websites, landing pages, and organized Excel workflows—delivered fast with transparent pricing and zero monthly lock-in.</p>
+        <h1>Enterprise-Clean Websites &amp; <span>Data Automation</span></h1>
+        <p>We engineer fast, mobile-first business websites, landing pages, and clean Excel / Google Sheets systems—delivered transparently with free live previews and zero monthly hosting lock-in.</p>
         <div class="hero-cta">
           <a href="#book" class="btn btn-primary">Book Free Consultation</a>
           <a href="#demos" class="btn btn-secondary">Explore Live Demos</a>
@@ -217,25 +281,32 @@
 
       <aside class="hero-panel">
         <div class="panel-head">
-          <strong>Studio Overview</strong>
+          <strong>Studio Capabilities</strong>
           <span class="sec-badge">HTTPS SECURED</span>
         </div>
-        <div class="spec-row"><span>Lead Designer</span><strong>Yuvaraj Shivam</strong></div>
-        <div class="spec-row"><span>Core Stack</span><strong>HTML5 · CSS3 · Tailwind · JS</strong></div>
-        <div class="spec-row"><span>Data Services</span><strong>Excel · Sheets · Cleanup</strong></div>
-        <div class="spec-row"><span>Delivery Speed</span><strong>2 – 5 Business Days</strong></div>
-        <div class="spec-row"><span>Trusted Marketplace</span><strong><a href="https://www.fiverr.com/yrjshivam_web" target="_blank" rel="noopener noreferrer" style="color:var(--sky);">Verified Fiverr Profile →</a></strong></div>
+        <div class="spec-row"><span>Lead Developer</span><strong>Yoddha Singh (Yuvaraj)</strong></div>
+        <div class="spec-row"><span>Frontend Stack</span><strong>HTML5 · CSS3 · Tailwind · JS</strong></div>
+        <div class="spec-row"><span>Data &amp; Sheets</span><strong>Excel · Sheets · Deduplication</strong></div>
+        <div class="spec-row"><span>Turnaround Time</span><strong>2 – 5 Business Days</strong></div>
+        <div class="spec-row"><span>Verified Platform</span><strong><a href="https://www.fiverr.com/yrjshivam_web" target="_blank" rel="noopener noreferrer" style="color:var(--sky);">Fiverr Profile →</a></strong></div>
       </aside>
     </section>
 
     <section id="demos">
       <div class="sec-title">
-        <div class="eyebrow">PORTFOLIO SAMPLES</div>
-        <h2>Live Interactive Demo Websites</h2>
-        <p>Test our work directly in your browser across mobile and desktop screens.</p>
+        <div class="eyebrow">INTERACTIVE PORTFOLIO</div>
+        <h2>Live Websites &amp; Data Cleanup Sandbox</h2>
+        <p>Filter our work below, open full responsive websites, or test our live Excel cleanup demo right on this page.</p>
       </div>
-      <div class="grid-3">
-        <article class="card">
+
+      <div class="filter-row">
+        <button type="button" class="f-btn active" data-filter="all">All Projects</button>
+        <button type="button" class="f-btn" data-filter="web">Business Websites</button>
+        <button type="button" class="f-btn" data-filter="data">Excel &amp; Data Demo</button>
+      </div>
+
+      <div class="grid-3" id="webGrid">
+        <article class="card demo-item" data-cat="web">
           <div class="demo-banner b-clinic">
             <span class="b-tag">HEALTHCARE DEMO</span>
             <h3>SmileCare Dental Clinic</h3>
@@ -249,21 +320,21 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card demo-item" data-cat="web">
           <div class="demo-banner b-coach">
             <span class="b-tag">EDUCATION DEMO</span>
             <h3>Apex Academy Coaching</h3>
           </div>
           <div class="card-body">
             <div>
-              <p>Structured education landing page with course programs, batch schedule table, academic highlights, and admission form.</p>
+              <p>Structured education portal with course cards, upcoming batch schedule table, academic highlights, and inquiry form.</p>
               <div class="chips"><span class="chip">Courses</span><span class="chip">Schedule Table</span><span class="chip">Lead Form</span></div>
             </div>
             <a href="./coaching/index.html" class="btn btn-primary">Open Live Demo</a>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card demo-item" data-cat="web">
           <div class="demo-banner b-gym">
             <span class="b-tag">FITNESS DEMO</span>
             <h3>IronPulse Fitness Club</h3>
@@ -277,13 +348,68 @@
           </div>
         </article>
       </div>
+
+      <!-- Interactive Excel Cleanup Sandbox -->
+      <div class="sandbox-card demo-item" data-cat="data" style="margin-top:1.6rem;">
+        <div class="sandbox-top">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.15rem;">INTERACTIVE DATA DEMO</div>
+            <h3 style="font-size:1.22rem;">Try Live Spreadsheet Cleanup Simulator</h3>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="runCleanBtn">Clean Data Now</button>
+            <button type="button" class="btn btn-secondary" id="resetCleanBtn">Reset Raw</button>
+          </div>
+        </div>
+        <div class="tbl-scroll">
+          <table class="demo-tbl">
+            <thead><tr><th>Name</th><th>Phone</th><th>City</th><th>Status</th></tr></thead>
+            <tbody id="sandboxBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator">
+      <div class="sec-title">
+        <div class="eyebrow">INSTANT PROJECT CALCULATOR</div>
+        <h2>Estimate Your Project Cost &amp; Timeline</h2>
+        <p>Select what you need to see an instant transparent estimate in ₹ INR or $ USD.</p>
+      </div>
+      <div class="est-box">
+        <div>
+          <div class="opt-group">
+            <label>1. Website Size / Data Service</label>
+            <div class="opt-pills" id="estBase">
+              <button type="button" class="opt-pill selected" data-inr="1500" data-usd="80" data-days="2">1-Page Landing Site</button>
+              <button type="button" class="opt-pill" data-inr="3000" data-usd="130" data-days="4">3-Page Business Site</button>
+              <button type="button" class="opt-pill" data-inr="5000" data-usd="200" data-days="6">5-Page Full Website</button>
+              <button type="button" class="opt-pill" data-inr="800" data-usd="15" data-days="1">Excel Data Cleanup</button>
+            </div>
+          </div>
+          <div class="opt-group" style="margin-bottom:0;">
+            <label>2. Optional Add-Ons (Click to Toggle)</label>
+            <div class="opt-pills" id="estAddons">
+              <button type="button" class="opt-pill" data-inr="0" data-usd="0" data-days="0">WhatsApp &amp; Map (Included)</button>
+              <button type="button" class="opt-pill" data-inr="400" data-usd="15" data-days="1">Extra Custom Formulas / Sheet</button>
+              <button type="button" class="opt-pill" data-inr="0" data-usd="0" data-days="0">Free Static Hosting Setup</button>
+            </div>
+          </div>
+        </div>
+        <div class="est-result">
+          <span class="eyebrow" style="margin-bottom:0;">ESTIMATED INVESTMENT</span>
+          <div class="est-price" id="estTotal">₹1,500</div>
+          <div style="color:#cbd5e1; font-size:0.92rem;">Estimated Delivery: <strong id="estDays" style="color:var(--sky);">2 Days</strong></div>
+          <a href="#book" class="btn btn-primary">Book This Package</a>
+        </div>
+      </div>
     </section>
 
     <section id="pricing">
       <div class="sec-title">
         <div class="eyebrow">TRANSPARENT PACKAGES</div>
         <h2>Simple, One-Time Pricing</h2>
-        <p>Switch between Indian Rupees (₹) and US Dollars ($) at the top. No hidden monthly fees.</p>
+        <p>Switch between ₹ INR and $ USD in the header. Zero monthly hosting lock-in.</p>
       </div>
       <div class="grid-3">
         <div class="price-card">
@@ -332,30 +458,55 @@
 
     <section id="security">
       <div class="sec-title">
-        <div class="eyebrow">SECURITY &amp; WORKFLOW</div>
-        <h2>Engineered for Speed &amp; Strong Security</h2>
-        <p>Every project follows clean static-first architecture so your site stays fast and protected.</p>
+        <div class="eyebrow">HOW WE WORK &amp; SECURITY</div>
+        <h2>4-Step Process &amp; Strong Static Security</h2>
+        <p>Built cleanly so your business site stays fast, protected, and easy to maintain.</p>
       </div>
       <div class="grid-4">
         <div class="info-box">
-          <div class="num">01 · ENCRYPTION</div>
-          <h3>HTTPS / TLS Always On</h3>
-          <p>Served exclusively over encrypted HTTPS connections with strict referrer protection.</p>
+          <div class="num">01 · HTTPS ENCRYPTED</div>
+          <h3>SSL / TLS Always Active</h3>
+          <p>Every deployed site runs strictly over encrypted HTTPS connections with referrer protection.</p>
         </div>
         <div class="info-box">
-          <div class="num">02 · ZERO DB RISK</div>
-          <h3>No Vulnerable Server DB</h3>
-          <p>Clean static frontend code eliminates common SQL injection and CMS plugin exploits.</p>
+          <div class="num">02 · ZERO DB VULNERABILITY</div>
+          <h3>Static Architecture</h3>
+          <p>No exposed server database means no SQL injection attacks or insecure CMS plugin exploits.</p>
         </div>
         <div class="info-box">
           <div class="num">03 · CSP HARDENED</div>
           <h3>Content Security Policy</h3>
-          <p>Strict CSP rules block unauthorized external scripts and protect visitor interactions.</p>
+          <p>Strict CSP rules prevent unauthorized scripts and protect visitor form interactions.</p>
         </div>
         <div class="info-box">
-          <div class="num">04 · SAFE DELIVERY</div>
-          <h3>Preview Before Payment</h3>
-          <p>Review your working website preview before final handover or order completion.</p>
+          <div class="num">04 · RISK-FREE PREVIEW</div>
+          <h3>Review Before Payment</h3>
+          <p>Test your working live website preview on your phone before final handover.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-title">
+        <div class="eyebrow">COMMON QUESTIONS</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item open">
+          <div class="faq-q">Do I have to pay before seeing my website? <span>+</span></div>
+          <div class="faq-a">No. For local &amp; direct projects, we first build a clean preview with your business name so you can check it on your phone before finalizing payment. International clients can also order via Fiverr escrow.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Are there any monthly hosting charges? <span>+</span></div>
+          <div class="faq-a">Static business websites can be hosted free on GitHub Pages or Netlify with HTTPS included. If you want a custom .com or .in domain, only the annual domain registrar fee applies (typically ₹900–₹1,100/year).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can you also clean messy Excel or Google Sheets files? <span>+</span></div>
+          <div class="faq-a">Yes! We remove duplicates, split columns, standardize phone numbers and dates, and set up automated SUMIFS / XLOOKUP formulas within 24–48 hours.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Will my website work properly on mobile phones? <span>+</span></div>
+          <div class="faq-a">Yes. Every website is built mobile-first and tested across 390px smartphones, tablets, and desktop screens.</div>
         </div>
       </div>
     </section>
@@ -366,7 +517,7 @@
           <div class="sec-title" style="margin-bottom:1.2rem;">
             <div class="eyebrow">BOOK AN APPOINTMENT</div>
             <h2>Start Your Project Today</h2>
-            <p>Fill out your project details or preferred callback slot. We reply quickly via email or Fiverr.</p>
+            <p>Share your requirements or select a consultation date. We reply quickly via email or Fiverr.</p>
           </div>
           <div class="info-box" style="margin-bottom:1rem;">
             <h3>Direct Email</h3>
@@ -374,13 +525,12 @@
           </div>
           <div class="info-box">
             <h3>Order Safely via Fiverr Escrow</h3>
-            <p style="margin-top:0.25rem; margin-bottom:0.8rem;">Prefer international card/PayPal escrow protection? Place an order directly on our verified Fiverr profile.</p>
-            <a href="https://www.fiverr.com/yrjshivam_web" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit Fiverr Profile</a>
+            <p style="margin-top:0.25rem; margin-bottom:0.8rem;">Prefer card or PayPal escrow protection? Visit our verified Fiverr profile for Web Design or Excel Data gigs.</p>
+            <a href="https://www.fiverr.com/yrjshivam_web" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit Fiverr Profile →</a>
           </div>
         </div>
 
         <form class="form-panel" id="projectForm">
-          <!-- Honeypot anti-spam trap -->
           <input type="text" id="website_hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-row">
             <div class="field">
@@ -388,7 +538,7 @@
               <input id="cname" type="text" maxlength="80" placeholder="Enter your full name" required />
             </div>
             <div class="field">
-              <label for="cbiz">Business / Clinic / Brand</label>
+              <label for="cbiz">Business / Brand</label>
               <input id="cbiz" type="text" maxlength="100" placeholder="e.g. Apex Academy" />
             </div>
           </div>
@@ -403,17 +553,15 @@
               </select>
             </div>
             <div class="field">
-              <label for="cdate">Preferred Date / Slot</label>
+              <label for="cdate">Preferred Date</label>
               <input id="cdate" type="date" />
             </div>
           </div>
           <div class="field">
             <label for="cmsg">Project Details *</label>
-            <textarea id="cmsg" rows="4" maxlength="800" placeholder="Describe pages, features, or goals..." required></textarea>
+            <textarea id="cmsg" rows="4" maxlength="800" placeholder="Describe pages, features, or spreadsheet goals..." required></textarea>
           </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Send Request via Email</button>
-          </div>
+          <button type="submit" class="btn btn-primary">Send Request via Email</button>
           <div id="formStatus" class="status-note"></div>
         </form>
       </div>
@@ -421,31 +569,108 @@
   </main>
 
   <footer class="container">
-    <span>&copy; 2026 Yuvaraj Shivam Studio · Web Design &amp; Data Solutions</span>
+    <span>&copy; 2026 Yuvaraj Shivam Studio (Yoddha Singh) · Web &amp; Data Solutions</span>
     <span>HTTPS · Static CSP Protected · India &amp; Global</span>
   </footer>
 
   <script>
     (function () {
+      let currentCurr = "INR";
       const currBtns = document.querySelectorAll(".curr-btn");
       const priceEls = document.querySelectorAll(".price-val");
+
+      function updateEstimator() {
+        const base = document.querySelector("#estBase .opt-pill.selected");
+        let inr = Number(base.getAttribute("data-inr"));
+        let usd = Number(base.getAttribute("data-usd"));
+        let days = Number(base.getAttribute("data-days"));
+        document.querySelectorAll("#estAddons .opt-pill.selected").forEach(function (a) {
+          inr += Number(a.getAttribute("data-inr"));
+          usd += Number(a.getAttribute("data-usd"));
+          days += Number(a.getAttribute("data-days"));
+        });
+        document.getElementById("estTotal").textContent = currentCurr === "USD" ? "$" + usd : "₹" + inr.toLocaleString("en-IN");
+        document.getElementById("estDays").textContent = days + (days === 1 ? " Day" : " Days");
+      }
+
       currBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
           currBtns.forEach(function (b) { b.classList.remove("active"); });
           btn.classList.add("active");
-          const c = btn.getAttribute("data-curr");
+          currentCurr = btn.getAttribute("data-curr");
           priceEls.forEach(function (el) {
-            el.textContent = c === "USD" ? el.getAttribute("data-usd") : el.getAttribute("data-inr");
+            el.textContent = currentCurr === "USD" ? el.getAttribute("data-usd") : el.getAttribute("data-inr");
+          });
+          updateEstimator();
+        });
+      });
+
+      document.querySelectorAll("#estBase .opt-pill").forEach(function (p) {
+        p.addEventListener("click", function () {
+          document.querySelectorAll("#estBase .opt-pill").forEach(function (x) { x.classList.remove("selected"); });
+          p.classList.add("selected");
+          updateEstimator();
+        });
+      });
+      document.querySelectorAll("#estAddons .opt-pill").forEach(function (p) {
+        p.addEventListener("click", function () {
+          p.classList.toggle("selected");
+          updateEstimator();
+        });
+      });
+      updateEstimator();
+
+      // Mobile menu
+      const menuBtn = document.getElementById("menuBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      menuBtn.addEventListener("click", function () { drawer.classList.toggle("open"); });
+      drawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { drawer.classList.remove("open"); });
+      });
+
+      // Portfolio filter
+      document.querySelectorAll(".f-btn").forEach(function (fb) {
+        fb.addEventListener("click", function () {
+          document.querySelectorAll(".f-btn").forEach(function (b) { b.classList.remove("active"); });
+          fb.classList.add("active");
+          const f = fb.getAttribute("data-filter");
+          document.querySelectorAll(".demo-item").forEach(function (item) {
+            item.style.display = (f === "all" || item.getAttribute("data-cat") === f) ? "" : "none";
           });
         });
       });
 
-      const form = document.getElementById("projectForm");
-      const statusEl = document.getElementById("formStatus");
-      function clean(s) {
-        return String(s || "").replace(/[<>]/g, "").trim();
+      // Interactive Excel sandbox
+      const rawRows = [
+        ["rahul sharma , ", "9876543210", "varnasi", false],
+        ["RAHUL SHARMA (dup)", "9876543210", "varanasi", false],
+        ["priya.verma | ", "9123456780", "lucknow", false],
+        ["amit   patel", "9988776655", "noida", false]
+      ];
+      const cleanRows = [
+        ["Rahul Sharma", "+91 9876543210", "Varanasi", true],
+        ["Priya Verma", "+91 9123456780", "Lucknow", true],
+        ["Amit Patel", "+91 9988776655", "Noida", true]
+      ];
+      function renderSandbox(rows) {
+        const tb = document.getElementById("sandboxBody");
+        tb.innerHTML = rows.map(function (r) {
+          const badge = r[3] ? '<span class="ok-tag">✓ Cleaned</span>' : '<span class="bad-tag">Raw / Dup</span>';
+          return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + badge + "</td></tr>";
+        }).join("");
       }
-      form.addEventListener("submit", function (e) {
+      renderSandbox(rawRows);
+      document.getElementById("runCleanBtn").addEventListener("click", function () { renderSandbox(cleanRows); });
+      document.getElementById("resetCleanBtn").addEventListener("click", function () { renderSandbox(rawRows); });
+
+      // FAQ toggle
+      document.querySelectorAll(".faq-q").forEach(function (q) {
+        q.addEventListener("click", function () { q.parentElement.classList.toggle("open"); });
+      });
+
+      // Booking form
+      function clean(s) { return String(s || "").replace(/[<>]/g, "").trim(); }
+      document.getElementById("projectForm").addEventListener("submit", function (e) {
         e.preventDefault();
         if (document.getElementById("website_hp").value !== "") { return; }
         const name = clean(document.getElementById("cname").value);
@@ -453,17 +678,11 @@
         const srv = clean(document.getElementById("cservice").value);
         const dt = clean(document.getElementById("cdate").value) || "Flexible";
         const msg = clean(document.getElementById("cmsg").value);
-
         const subject = encodeURIComponent("New Project Inquiry: " + srv + " (" + name + ")");
-        const body = encodeURIComponent(
-          "Name: " + name + "\n" +
-          "Business: " + biz + "\n" +
-          "Service: " + srv + "\n" +
-          "Preferred Date: " + dt + "\n\n" +
-          "Project Details:\n" + msg
-        );
-        statusEl.style.display = "block";
-        statusEl.textContent = "Opening your email app with your request details ready to send to yuvarajshivam12@gmail.com.";
+        const body = encodeURIComponent("Name: " + name + "\nBusiness: " + biz + "\nService: " + srv + "\nPreferred Date: " + dt + "\n\nProject Details:\n" + msg);
+        const st = document.getElementById("formStatus");
+        st.style.display = "block";
+        st.textContent = "Opening your email app with your request ready to send to yuvarajshivam12@gmail.com.";
         window.location.href = "mailto:yuvarajshivam12@gmail.com?subject=" + subject + "&body=" + body;
       });
     })();
