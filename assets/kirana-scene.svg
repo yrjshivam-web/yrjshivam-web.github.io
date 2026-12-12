@@ -1,0 +1,72 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Customers buying groceries inside Indian Kirana shop">
+  <defs>
+    <linearGradient id="kWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="270" fill="url(#kWall)"/>
+  <rect y="270" width="640" height="90" fill="#cbd5e1"/>
+
+  <!-- Store Awning -->
+  <path d="M0 0 L640 0 L628 38 L12 38 Z" fill="#15803d"/>
+  <rect x="40" y="0" width="44" height="38" fill="#facc15"/>
+  <rect x="130" y="0" width="44" height="38" fill="#facc15"/>
+  <rect x="220" y="0" width="44" height="38" fill="#facc15"/>
+  <rect x="310" y="0" width="44" height="38" fill="#facc15"/>
+  <rect x="400" y="0" width="44" height="38" fill="#facc15"/>
+  <rect x="490" y="0" width="44" height="38" fill="#facc15"/>
+  <rect x="580" y="0" width="44" height="38" fill="#facc15"/>
+
+  <!-- Grocery Shelves Left -->
+  <rect x="28" y="56" width="235" height="198" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="2.5"/>
+  <line x1="36" y1="114" x2="254" y2="114" stroke="#22c55e" stroke-width="4"/>
+  <line x1="36" y1="176" x2="254" y2="176" stroke="#22c55e" stroke-width="4"/>
+  <!-- Bottles / Jars / Spice Packs -->
+  <rect x="48" y="74" width="24" height="38" rx="4" fill="#f59e0b"/>
+  <rect x="82" y="78" width="24" height="34" rx="4" fill="#dc2626"/>
+  <rect x="116" y="72" width="24" height="40" rx="4" fill="#16a34a"/>
+  <rect x="152" y="76" width="26" height="36" rx="4" fill="#2563eb"/>
+  <rect x="190" y="74" width="48" height="38" rx="4" fill="#ea580c"/>
+  <!-- Atta & Dal Bags -->
+  <rect x="48" y="132" width="44" height="42" rx="6" fill="#d97706"/>
+  <text x="70" y="157" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="9" font-weight="bold">ATTA</text>
+  <rect x="104" y="132" width="44" height="42" rx="6" fill="#ca8a04"/>
+  <text x="126" y="157" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="9" font-weight="bold">RICE</text>
+  <rect x="160" y="132" width="44" height="42" rx="6" fill="#ef4444"/>
+  <text x="182" y="157" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="9" font-weight="bold">DAL</text>
+  <!-- Bottom Oil Cans -->
+  <rect x="52" y="192" width="38" height="46" rx="6" fill="#eab308"/>
+  <rect x="102" y="192" width="38" height="46" rx="6" fill="#f59e0b"/>
+  <rect x="152" y="192" width="42" height="46" rx="6" fill="#15803d"/>
+
+  <!-- Customer 1 Picking Item with Shopping Basket -->
+  <circle cx="294" cy="144" r="18" fill="#d4955a"/>
+  <path d="M276 138 Q294 120 312 138" fill="#0f172a"/>
+  <rect x="270" y="166" width="48" height="66" rx="10" fill="#0284c7"/>
+  <rect x="276" y="232" width="17" height="68" rx="4" fill="#1e293b"/>
+  <rect x="298" y="232" width="17" height="68" rx="4" fill="#1e293b"/>
+  <!-- Red Basket in Hand -->
+  <polygon points="315,214 352,214 346,242 321,242" fill="#ef4444"/>
+  <rect x="322" y="204" width="10" height="12" fill="#facc15"/>
+  <rect x="335" y="202" width="10" height="14" fill="#16a34a"/>
+
+  <!-- Customer 2 Paying / Ordering at Counter -->
+  <circle cx="386" cy="148" r="17" fill="#e0ac69"/>
+  <path d="M369 144 Q386 124 403 144 L405 168 L367 168 Z" fill="#1c1917"/>
+  <path d="M364 168 L408 168 L414 256 L358 256 Z" fill="#f97316"/>
+  <rect x="371" y="256" width="12" height="44" fill="#d4955a"/>
+  <rect x="389" y="256" width="12" height="44" fill="#d4955a"/>
+
+  <!-- Shopkeeper Behind Kirana Counter + Digital Scale + UPI QR -->
+  <circle cx="520" cy="158" r="19" fill="#c68642"/>
+  <path d="M501 152 Q520 132 539 152" fill="#1e293b"/>
+  <rect x="494" y="180" width="52" height="58" rx="10" fill="#15803d"/>
+  <!-- Billing Counter -->
+  <rect x="442" y="226" width="170" height="82" rx="10" fill="#14532d"/>
+  <text x="527" y="274" text-anchor="middle" fill="#fef08a" font-family="sans-serif" font-size="11" font-weight="bold">APNA KIRANA • UPI</text>
+  <!-- Scale & QR on Counter -->
+  <rect x="454" y="198" width="42" height="28" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="562" y="194" width="32" height="32" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="578" y="214" text-anchor="middle" fill="#14532d" font-family="sans-serif" font-size="9" font-weight="bold">QR</text>
+</svg>

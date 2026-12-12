@@ -1,0 +1,60 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gym personal trainer guiding fitness client inside modern gym">
+  <defs>
+    <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+  </defs>
+  <!-- Gym Studio Interior -->
+  <rect width="640" height="272" fill="url(#gBg)"/>
+  <rect y="272" width="640" height="88" fill="#18181b"/>
+  <!-- Neon Ceiling Light Bars -->
+  <rect x="75" y="18" width="180" height="8" rx="4" fill="#84cc16" opacity="0.9"/>
+  <rect x="385" y="18" width="180" height="8" rx="4" fill="#84cc16" opacity="0.9"/>
+  <!-- Gym Mirror & Sign -->
+  <rect x="190" y="42" width="260" height="150" rx="10" fill="#27272a" stroke="#3f3f46" stroke-width="3"/>
+  <text x="320" y="84" text-anchor="middle" fill="#84cc16" font-family="sans-serif" font-size="16" font-weight="bold">IRONPULSE GYM</text>
+  <text x="320" y="106" text-anchor="middle" fill="#a1a1aa" font-family="sans-serif" font-size="11">STRENGTH • CARDIO • PERSONAL COACH</text>
+
+  <!-- Squat Rack on Left -->
+  <rect x="54" y="75" width="10" height="198" fill="#52525b"/>
+  <rect x="134" y="75" width="10" height="198" fill="#52525b"/>
+  <rect x="54" y="85" width="90" height="8" fill="#71717a"/>
+  <!-- Barbell -->
+  <rect x="32" y="142" width="134" height="6" fill="#d4d4d8"/>
+  <rect x="34" y="122" width="12" height="46" rx="3" fill="#84cc16"/>
+  <rect x="152" y="122" width="12" height="46" rx="3" fill="#84cc16"/>
+
+  <!-- Dumbbell Rack on Right -->
+  <rect x="480" y="185" width="125" height="86" rx="8" fill="#27272a" stroke="#3f3f46"/>
+  <rect x="492" y="200" width="28" height="12" rx="4" fill="#84cc16"/>
+  <rect x="528" y="200" width="28" height="12" rx="4" fill="#84cc16"/>
+  <rect x="564" y="200" width="28" height="12" rx="4" fill="#84cc16"/>
+  <rect x="492" y="232" width="32" height="14" rx="4" fill="#a3e635"/>
+  <rect x="536" y="232" width="32" height="14" rx="4" fill="#a3e635"/>
+
+  <!-- Client Lifting Dumbbells (Left-Center) -->
+  <circle cx="268" cy="144" r="19" fill="#d4955a"/>
+  <path d="M250 138 Q268 118 286 138" fill="#09090b"/>
+  <rect x="242" y="166" width="52" height="68" rx="12" fill="#3b82f6"/>
+  <!-- Arms + Dumbbells -->
+  <path d="M242 178 L216 206 L224 176" fill="none" stroke="#d4955a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M294 178 L320 206 L312 176" fill="none" stroke="#d4955a" stroke-width="11" stroke-linecap="round"/>
+  <rect x="208" y="166" width="28" height="10" rx="3" fill="#84cc16"/>
+  <rect x="298" y="166" width="28" height="10" rx="3" fill="#84cc16"/>
+  <rect x="248" y="234" width="17" height="64" rx="4" fill="#0f172a"/>
+  <rect x="272" y="234" width="17" height="64" rx="4" fill="#0f172a"/>
+  <ellipse cx="256" cy="300" rx="12" ry="6" fill="#84cc16"/>
+  <ellipse cx="280" cy="300" rx="12" ry="6" fill="#84cc16"/>
+
+  <!-- Personal Trainer Guiding Client (Right-Center) -->
+  <circle cx="388" cy="136" r="20" fill="#c68642"/>
+  <path d="M368 130 Q388 110 408 130" fill="#18181b"/>
+  <rect x="358" y="159" width="60" height="74" rx="12" fill="#84cc16"/>
+  <text x="388" y="198" text-anchor="middle" fill="#09090b" font-family="sans-serif" font-size="10" font-weight="bold">COACH</text>
+  <rect x="366" y="233" width="18" height="66" rx="4" fill="#27272a"/>
+  <rect x="392" y="233" width="18" height="66" rx="4" fill="#27272a"/>
+  <!-- Trainer Arm Spotting / Clipboard -->
+  <path d="M360 172 L328 184" stroke="#c68642" stroke-width="10" stroke-linecap="round"/>
+  <rect x="415" y="182" width="22" height="30" rx="3" fill="#fafafa"/>
+</svg>

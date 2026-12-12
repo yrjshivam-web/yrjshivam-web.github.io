@@ -1,0 +1,51 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylish barber cutting client hair in modern salon">
+  <defs>
+    <linearGradient id="saWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1917"/>
+      <stop offset="100%" stop-color="#0c0a09"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="270" fill="url(#saWall)"/>
+  <rect y="270" width="640" height="90" fill="#292524"/>
+
+  <!-- Glowing Mirrors -->
+  <rect x="110" y="34" width="150" height="170" rx="18" fill="#18181b" stroke="#f59e0b" stroke-width="4"/>
+  <rect x="340" y="34" width="150" height="170" rx="18" fill="#18181b" stroke="#f59e0b" stroke-width="4"/>
+  <line x1="130" y1="55" x2="165" y2="55" stroke="#fde68a" stroke-width="3" opacity="0.6"/>
+  <line x1="360" y1="55" x2="395" y2="55" stroke="#fde68a" stroke-width="3" opacity="0.6"/>
+
+  <!-- Barber Pole on Left -->
+  <rect x="42" y="75" width="24" height="105" rx="12" fill="#fafaf9" stroke="#f59e0b" stroke-width="3"/>
+  <path d="M44 92 L64 106 M44 122 L64 136 M44 152 L64 166" stroke="#dc2626" stroke-width="7"/>
+  <path d="M44 107 L64 121 M44 137 L64 151" stroke="#2563eb" stroke-width="7"/>
+
+  <!-- Counter & Grooming Bottles -->
+  <rect x="105" y="218" width="400" height="20" rx="6" fill="#44403c"/>
+  <rect x="445" y="186" width="18" height="32" rx="4" fill="#f59e0b"/>
+  <rect x="470" y="192" width="16" height="26" rx="4" fill="#38bdf8"/>
+
+  <!-- Styling Chair + Client -->
+  <rect x="155" y="216" width="66" height="58" rx="12" fill="#d97706"/>
+  <rect x="182" y="274" width="12" height="34" fill="#78716c"/>
+  <rect x="162" y="308" width="52" height="10" rx="5" fill="#a8a29e"/>
+  <circle cx="188" cy="158" r="18" fill="#e0ac69"/>
+  <path d="M170 152 Q188 134 206 152" fill="#0f172a"/>
+  <!-- Cape on Client -->
+  <path d="M162 180 L214 180 L226 248 L150 248 Z" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
+
+  <!-- Barber Standing Behind Chair Styling Hair -->
+  <circle cx="258" cy="134" r="19" fill="#c68642"/>
+  <path d="M239 128 Q258 108 277 128" fill="#09090b"/>
+  <rect x="234" y="156" width="48" height="72" rx="10" fill="#27272a" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="238" y="228" width="17" height="68" rx="4" fill="#09090b"/>
+  <rect x="260" y="228" width="17" height="68" rx="4" fill="#09090b"/>
+  <!-- Arm Holding Scissors Near Client -->
+  <path d="M238 168 L206 152" stroke="#c68642" stroke-width="9" stroke-linecap="round"/>
+  <line x1="196" y1="145" x2="212" y2="155" stroke="#fde68a" stroke-width="2.5"/>
+  <line x1="196" y1="155" x2="212" y2="145" stroke="#fde68a" stroke-width="2.5"/>
+
+  <!-- Second Customer Waiting on Sofa (Right) -->
+  <rect x="520" y="218" width="90" height="58" rx="10" fill="#57534e"/>
+  <circle cx="565" cy="172" r="16" fill="#d4955a"/>
+  <rect x="546" y="190" width="38" height="44" rx="8" fill="#f59e0b"/>
+</svg>

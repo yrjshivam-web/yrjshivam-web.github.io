@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApnaKirana Mart | Fresh Ration, Groceries &amp; Daily Needs Store</title>
+  <style>
+    :root {
+      --bg: #f6fbf7;
+      --surface: #ffffff;
+      --soft: #ebf7ee;
+      --green: #15803d;
+      --green-dark: #14532d;
+      --saffron: #f59e0b;
+      --ink: #132217;
+      --muted: #4b6352;
+      --border: #d5e8d9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    /* Animated Delivery Ticker */
+    .ticker {
+      background: var(--green-dark);
+      color: #fef08a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: moveTicker 18s linear infinite;
+    }
+    @keyframes moveTicker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246, 251, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; gap: 0.8rem; }
+    .logo { font-weight: 900; font-size: 1.25rem; letter-spacing: 0.4px; }
+    .logo span { color: var(--green); }
+    .nav-links { display: flex; gap: 1.4rem; color: var(--muted); font-weight: 600; font-size: 0.94rem; }
+    .nav-links a:hover { color: var(--green); }
+    .cart-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--green); color: #fff; padding: 0.52rem 1rem; border-radius: 999px;
+      font-weight: 700; font-size: 0.86rem; white-space: nowrap;
+    }
+    .cart-num { background: #facc15; color: #14532d; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.78rem; font-weight: 900; }
+
+    .hero {
+      padding: 3.6rem 0;
+      background: radial-gradient(circle at 82% 20%, rgba(21, 128, 61, 0.13), transparent 45%), var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.2rem; align-items: center; }
+    .tag {
+      display: inline-block; padding: 0.28rem 0.85rem; border-radius: 999px;
+      background: var(--soft); border: 1px solid var(--border);
+      color: var(--green-dark); font-weight: 800; font-size: 0.8rem; margin-bottom: 0.9rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.13; margin-bottom: 0.95rem; }
+    .hero h1 span { color: var(--green); }
+    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 1.5rem; max-width: 520px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.72rem 1.35rem; border-radius: 10px; font-weight: 700; border: none; cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-green { background: var(--green); color: #fff; box-shadow: 0 8px 20px rgba(21, 128, 61, 0.22); }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+
+    /* Visual Kirana Storefront Box */
+    .store-stage {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 1.3rem;
+      box-shadow: 0 18px 36px rgba(19, 34, 23, 0.08);
+    }
+    .fresh-badge {
+      display: inline-block; background: var(--saffron); color: #1c1917;
+      font-size: 0.75rem; font-weight: 900; padding: 0.26rem 0.75rem;
+      border-radius: 8px; margin-bottom: 0.7rem;
+      animation: bounceBadge 2.8s ease-in-out infinite;
+    }
+    @keyframes bounceBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .store-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 0.9rem; }
+    .s-box { background: var(--soft); border-radius: 10px; padding: 0.58rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    .s-box strong { display: block; color: var(--green-dark); font-size: 0.94rem; }
+
+    section { padding: 3.3rem 0; }
+    .sec-head { text-align: center; margin-bottom: 1.7rem; }
+    .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); margin-bottom: 0.3rem; }
+    .sec-head p { color: var(--muted); }
+
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.6rem; }
+    .k-tab {
+      padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 700; cursor: pointer;
+    }
+    .k-tab.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .g-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.35rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .g-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(21,128,61,0.1); }
+    .g-top { display: flex; justify-content: space-between; align-items: center; }
+    .g-tag { font-size: 0.72rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 999px; background: var(--soft); color: var(--green-dark); }
+    .price { font-size: 1.38rem; font-weight: 900; color: var(--green); }
+    .price s { font-size: 0.85rem; color: var(--muted); font-weight: 500; margin-left: 0.35rem; }
+    .wt-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .wt {
+      padding: 0.22rem 0.56rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .wt.sel { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+    .hidden { display: none !important; }
+
+    .order-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.9rem; max-width: 740px; margin: 0 auto;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem; }
+    input, select, textarea {
+      width: 100%; padding: 0.78rem 0.92rem; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit;
+    }
+    textarea { min-height: 84px; resize: vertical; margin-bottom: 0.9rem; }
+    .ok-msg {
+      display: none; margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 10px;
+      background: #dcfce7; color: #14532d; font-weight: 700;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--green); font-weight: 700; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .form-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav .cart-pill { padding: 0.45rem 0.82rem; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker">
+    <div class="ticker-track">🚚 FREE HOME DELIVERY WITHIN 2 KM &bull; Fresh Chakki Atta, Basmati Rice, Pure Mustard Oil, Dal, Spices &amp; Monthly Ration Combos &bull; UPI &amp; Cash on Delivery Accepted!</div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">🛒 APNA<span>KIRANA</span></a>
+      <nav class="nav-links">
+        <a href="#ration">Ration &amp; Rates</a>
+        <a href="#order">Send Ration List</a>
+      </nav>
+      <a href="#order" class="cart-pill">🧾 List <span class="cart-num" id="cartCount">0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">GENERAL STORE &bull; MONTHLY RATION &bull; DAILY GROCERY</span>
+          <h1>Fresh Ration &amp; Daily Needs <span>Delivered to Your Door</span></h1>
+          <p>Ghar baithe aaj ke taaza Kirana rates dekhein, apni monthly ration list banayein aur seedha Home Delivery ya Quick Counter Pickup book karein.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+            <a href="#ration" class="btn btn-green">Check Today's Rates</a>
+            <a href="#order" class="btn btn-outline">Send Home Delivery Order</a>
+          </div>
+        </div>
+
+        <div class="store-stage">
+          <span class="fresh-badge">🌟 Shuddh Ration &bull; Sahi Daam</span>
+          <img src="../assets/kirana-scene.svg" alt="Customers picking groceries inside Indian Kirana mart" style="width:100%; height:auto; border-radius:12px; display:block;" />
+          <div class="store-stats">
+            <div class="s-box"><strong>30 Min</strong>Local Delivery</div>
+            <div class="s-box"><strong>Wholesale</strong>Ration Rates</div>
+            <div class="s-box"><strong>UPI / Cash</strong>Easy Payment</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ration">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Daily Kirana Catalogue &amp; Monthly Combos</h2>
+          <p>Category chunein, pack weight select karein aur apni ration list me add karein.</p>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="k-tab active" data-k="all">All Groceries</button>
+          <button type="button" class="k-tab" data-k="staples">Atta, Rice &amp; Dal</button>
+          <button type="button" class="k-tab" data-k="oil">Oil, Ghee &amp; Masala</button>
+          <button type="button" class="k-tab" data-k="combo">Monthly Ration Kit</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="g-card k-item" data-k="staples">
+            <div>
+              <div class="g-top"><span class="g-tag">FRESH CHAKKI</span><span style="font-size:1.7rem;">🌾</span></div>
+              <h3 style="margin:0.45rem 0 0.25rem;">Shuddh MP Sharbati Atta</h3>
+              <div class="price">₹215 <s>₹245</s></div>
+              <p style="color:var(--muted); font-size:0.86rem;">Soft chapati whole wheat flour, zero maida mix.</p>
+            </div>
+            <div class="wt-row"><span class="wt sel">5 kg</span><span class="wt">10 kg</span><span class="wt">25 kg</span></div>
+            <button type="button" class="btn btn-green add-ration" data-g="Shuddh Sharbati Atta (₹215/5kg)">Add to List</button>
+          </article>
+
+          <article class="g-card k-item" data-k="staples">
+            <div>
+              <div class="g-top"><span class="g-tag">AGED GRAIN</span><span style="font-size:1.7rem;">🍚</span></div>
+              <h3 style="margin:0.45rem 0 0.25rem;">Aroma Long-Grain Basmati Rice</h3>
+              <div class="price">₹440 <s>₹490</s></div>
+              <p style="color:var(--muted); font-size:0.86rem;">Clean, dust-free everyday &amp; pulao quality rice.</p>
+            </div>
+            <div class="wt-row"><span class="wt">1 kg</span><span class="wt sel">5 kg</span><span class="wt">10 kg</span></div>
+            <button type="button" class="btn btn-green add-ration" data-g="Aroma Basmati Rice (₹440/5kg)">Add to List</button>
+          </article>
+
+          <article class="g-card k-item" data-k="staples">
+            <div>
+              <div class="g-top"><span class="g-tag">UNPOLISHED</span><span style="font-size:1.7rem;">🥣</span></div>
+              <h3 style="margin:0.45rem 0 0.25rem;">Desi Arhar / Toor Dal Pack</h3>
+              <div class="price">₹155 <s>₹175</s></div>
+              <p style="color:var(--muted); font-size:0.86rem;">High-protein unpolished dal — fast cooking &amp; rich taste.</p>
+            </div>
+            <div class="wt-row"><span class="wt sel">1 kg</span><span class="wt">2 kg</span><span class="wt">5 kg</span></div>
+            <button type="button" class="btn btn-green add-ration" data-g="Desi Arhar Toor Dal (₹155/kg)">Add to List</button>
+          </article>
+
+          <article class="g-card k-item" data-k="oil">
+            <div>
+              <div class="g-top"><span class="g-tag">KACHI GHANI</span><span style="font-size:1.7rem;">🫙</span></div>
+              <h3 style="margin:0.45rem 0 0.25rem;">Cold-Pressed Mustard Oil</h3>
+              <div class="price">₹165 <s>₹190</s></div>
+              <p style="color:var(--muted); font-size:0.86rem;">Pure natural aroma sarson tel in sealed bottle/pouch.</p>
+            </div>
+            <div class="wt-row"><span class="wt sel">1 Litre</span><span class="wt">2 Litre</span><span class="wt">5 Litre Jar</span></div>
+            <button type="button" class="btn btn-green add-ration" data-g="Kachi Ghani Mustard Oil (₹165/L)">Add to List</button>
+          </article>
+
+          <article class="g-card k-item" data-k="oil">
+            <div>
+              <div class="g-top"><span class="g-tag">MASALA &amp; TEA</span><span style="font-size:1.7rem;">☕</span></div>
+              <h3 style="margin:0.45rem 0 0.25rem;">CTC Strong Tea + Spice Trio</h3>
+              <div class="price">₹260 <s>₹310</s></div>
+              <p style="color:var(--muted); font-size:0.86rem;">Assam CTC Chai Patti + Haldi, Mirch, Dhaniya combo pack.</p>
+            </div>
+            <div class="wt-row"><span class="wt sel">Standard Pack</span><span class="wt">Family Pack</span></div>
+            <button type="button" class="btn btn-green add-ration" data-g="Tea + Spice Trio (₹260)">Add to List</button>
+          </article>
+
+          <article class="g-card k-item" data-k="combo" style="border:2px solid var(--green); background:linear-gradient(180deg,#ebf7ee,#ffffff);">
+            <div>
+              <div class="g-top"><span class="g-tag">BEST SAVER</span><span style="font-size:1.7rem;">📦</span></div>
+              <h3 style="margin:0.45rem 0 0.25rem;">Full Monthly Family Ration Kit</h3>
+              <div class="price">₹2,199 <s>₹2,550</s></div>
+              <p style="color:var(--muted); font-size:0.86rem;">10kg Atta, 5kg Rice, 2kg Dal, 2L Mustard Oil, Sugar, Salt, Tea &amp; Washing Soap.</p>
+            </div>
+            <div class="wt-row"><span class="wt sel">15-Item Kit</span><span class="wt">25-Item Mega</span></div>
+            <button type="button" class="btn btn-green add-ration" data-g="Monthly Family Ration Kit (₹2,199)">Add Ration Kit</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" style="background:var(--soft); border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Send Your Ration List for Home Delivery</h2>
+          <p>Upar se items add karein ya apni parchi/list seedha niche likh kar bhejein.</p>
+        </div>
+        <form class="order-box" id="kiranaForm">
+          <div class="form-grid">
+            <input type="text" id="kName" placeholder="Aapka Naam" required />
+            <input type="tel" id="kPhone" placeholder="Mobile / WhatsApp Number" required />
+          </div>
+          <div class="form-grid">
+            <input type="text" id="kAddr" placeholder="Mohalla / Gaon / Ghar ka Address" required />
+            <select id="kMode">
+              <option>Free Home Delivery (Cash / UPI on Delivery)</option>
+              <option>Pack Ready Rakhein (Counter Pickup)</option>
+            </select>
+          </div>
+          <textarea id="kList" placeholder="Aapke selected items yahan aayenge (ya apna extra saman bhi likhein)..." required></textarea>
+          <button type="submit" class="btn btn-green" style="width:100%;">Submit Kirana Order</button>
+          <div class="ok-msg" id="kiranaOk"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      ApnaKirana Store Demo &bull; Built by <a href="../index.html">Yuvaraj.studio Portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    let count = 0;
+    const items = [];
+
+    document.querySelectorAll(".k-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".k-tab").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const k = btn.getAttribute("data-k");
+        document.querySelectorAll(".k-item").forEach(function (card) {
+          card.classList.toggle("hidden", k !== "all" && card.getAttribute("data-k") !== k);
+        });
+      });
+    });
+
+    document.querySelectorAll(".wt-row").forEach(function (row) {
+      row.querySelectorAll(".wt").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          row.querySelectorAll(".wt").forEach(function (c) { c.classList.remove("sel"); });
+          chip.classList.add("sel");
+        });
+      });
+    });
+
+    document.querySelectorAll(".add-ration").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const card = btn.closest(".g-card");
+        const wtEl = card.querySelector(".wt.sel");
+        const wt = wtEl ? wtEl.textContent : "1 pack";
+        const label = btn.getAttribute("data-g") + " [" + wt + "]";
+        count += 1;
+        items.push(label);
+        document.getElementById("cartCount").textContent = count;
+        document.getElementById("kList").value = items.join("\n");
+        btn.textContent = "Added (" + wt + ")";
+      });
+    });
+
+    document.getElementById("kiranaForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("kName").value.trim();
+      const mode = document.getElementById("kMode").value;
+      const box = document.getElementById("kiranaOk");
+      box.textContent = "Dhanyavaad " + name + "! Aapki ration list (" + mode + ") dukaan par receive ho gayi hai. (Demo Preview)";
+      box.style.display = "block";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

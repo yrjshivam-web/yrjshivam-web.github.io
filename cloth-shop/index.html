@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VastraVibe Showroom | Men's, Women's &amp; Festive Cloth Store</title>
+  <style>
+    :root {
+      --bg: #fdfaf6;
+      --surface: #ffffff;
+      --warm: #f5ede3;
+      --ink: #1f1a17;
+      --muted: #6b5e54;
+      --accent: #b45309;
+      --accent-dark: #92400e;
+      --border: #e7ddd2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    /* Animated Offer Ticker */
+    .marquee {
+      background: var(--ink);
+      color: #fef3c7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 18s linear infinite;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(253, 250, 246, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; gap: 0.8rem; }
+    .logo { font-weight: 900; font-size: 1.25rem; letter-spacing: 0.4px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.4rem; color: var(--muted); font-weight: 600; font-size: 0.94rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .bag-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--ink); color: #fff; padding: 0.52rem 1rem; border-radius: 999px; font-weight: 700; font-size: 0.86rem;
+    }
+    .bag-count { background: var(--accent); color: #fff; border-radius: 999px; padding: 0.05rem 0.48rem; font-size: 0.78rem; }
+
+    .hero {
+      padding: 3.6rem 0;
+      background: radial-gradient(circle at 80% 25%, rgba(180, 83, 9, 0.12), transparent 45%), var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.2rem; align-items: center; }
+    .tag {
+      display: inline-block; padding: 0.28rem 0.85rem; border-radius: 999px;
+      background: #fef3c7; color: var(--accent-dark); font-weight: 800; font-size: 0.8rem; margin-bottom: 0.9rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.13; margin-bottom: 0.95rem; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 1.5rem; max-width: 520px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.72rem 1.35rem; border-radius: 10px; font-weight: 700; border: none; cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+
+    /* Visual Showroom Card */
+    .showroom-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.35rem;
+      box-shadow: 0 18px 36px rgba(31, 26, 23, 0.07);
+      position: relative;
+    }
+    .hang-tag {
+      display: inline-block;
+      background: #dc2626; color: #fff; font-size: 0.74rem; font-weight: 800;
+      padding: 0.26rem 0.65rem; border-radius: 8px; margin-bottom: 0.7rem;
+      animation: swingTag 2.6s ease-in-out infinite;
+    }
+    @keyframes swingTag {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 0.9rem; }
+    .m-stat { background: var(--warm); border-radius: 10px; padding: 0.6rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    .m-stat strong { display: block; color: var(--ink); font-size: 0.95rem; }
+
+    section { padding: 3.3rem 0; }
+    .sec-head { text-align: center; margin-bottom: 1.7rem; }
+    .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); margin-bottom: 0.3rem; }
+    .sec-head p { color: var(--muted); }
+
+    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.6rem; }
+    .f-btn {
+      padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 700; cursor: pointer;
+    }
+    .f-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+    .p-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .p-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.07); }
+    .p-art {
+      height: 155px; display: flex; align-items: center; justify-content: center;
+      position: relative; border-bottom: 1px solid var(--border);
+    }
+    .p-badge { position: absolute; top: 12px; left: 12px; background: var(--ink); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; }
+    .p-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; justify-content: space-between; }
+    .p-price { font-size: 1.3rem; font-weight: 900; color: var(--accent); }
+    .p-price s { font-size: 0.88rem; color: var(--muted); font-weight: 500; margin-left: 0.35rem; }
+    .sizes { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .sz {
+      padding: 0.22rem 0.55rem; border-radius: 6px; border: 1px solid var(--border);
+      font-size: 0.76rem; font-weight: 700; cursor: pointer; background: var(--bg);
+    }
+    .sz.sel { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .hidden { display: none !important; }
+
+    .order-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.9rem; max-width: 720px; margin: 0 auto;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem; }
+    input, select {
+      width: 100%; padding: 0.78rem 0.92rem; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit;
+    }
+    .ok-msg {
+      display: none; margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 10px;
+      background: #dcfce7; color: #166534; font-weight: 700;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--accent); font-weight: 700; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .form-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="marquee">
+    <div class="marquee-track">✨ NEW ARRIVALS IN SHOWROOM &bull; Flat 20% OFF on Festive Kurtis, Men's Linen Shirts &amp; Denim &bull; Free Fitting Alteration Available &bull; Same-Day Local Pickup!</div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">👕 VASTRA<span>VIBE</span></a>
+      <nav class="nav-links">
+        <a href="#catalog">Collections</a>
+        <a href="#inquiry">Bulk &amp; Inquiry</a>
+      </nav>
+      <a href="#inquiry" class="bag-pill">🛍️ Selected <span class="bag-count" id="bagCount">0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">MEN'S &bull; WOMEN'S &bull; FESTIVE SHOWROOM</span>
+          <h1>Every Season's Fresh <span>Fashion &amp; Ethnic Wear</span></h1>
+          <p>Dukaan par aane se pehle online catalogue dekhein — Men's Shirts, Jeans, Ladies Kurtis, Sarees aur Wedding Sherwani/Lehenga sab ek chhat ke neeche.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+            <a href="#catalog" class="btn btn-accent">Browse Shop Catalogue</a>
+            <a href="#inquiry" class="btn btn-ghost">Check Size / Reserve</a>
+          </div>
+        </div>
+
+        <div class="showroom-box">
+          <span class="hang-tag">FESTIVE SALE UP TO 25% OFF</span>
+          <img src="../assets/cloth-scene.svg" alt="Customers choosing clothes in modern showroom" style="width:100%; height:auto; border-radius:12px; display:block;" />
+          <div class="mini-stats">
+            <div class="m-stat"><strong>500+</strong>Latest Designs</div>
+            <div class="m-stat"><strong>Free</strong>Alteration</div>
+            <div class="m-stat"><strong>₹499+</strong>Starting Price</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Showroom Catalogue</h2>
+          <p>Category select karein, apna size chunein aur 1 click me inquiry bag me add karein.</p>
+        </div>
+
+        <div class="filters">
+          <button type="button" class="f-btn active" data-f="all">All Wear</button>
+          <button type="button" class="f-btn" data-f="men">Men's Wear</button>
+          <button type="button" class="f-btn" data-f="women">Women's Wear</button>
+          <button type="button" class="f-btn" data-f="festive">Festive &amp; Wedding</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="p-card item-card" data-f="men">
+            <div class="p-art" style="background:linear-gradient(135deg,#e0e7ff,#f8fafc);">
+              <span class="p-badge">MEN'S</span>
+              <div style="font-size:3.2rem;">👔</div>
+            </div>
+            <div class="p-body">
+              <div>
+                <h3>Pure Cotton Linen Shirt</h3>
+                <div class="p-price">₹799 <s>₹1,099</s></div>
+              </div>
+              <div class="sizes"><span class="sz sel">M</span><span class="sz">L</span><span class="sz">XL</span><span class="sz">XXL</span></div>
+              <button type="button" class="btn btn-accent add-bag" data-item="Pure Cotton Linen Shirt (₹799)">Add to Inquiry Bag</button>
+            </div>
+          </article>
+
+          <article class="p-card item-card" data-f="women">
+            <div class="p-art" style="background:linear-gradient(135deg,#fce7f3,#fff1f2);">
+              <span class="p-badge">WOMEN'S</span>
+              <div style="font-size:3.2rem;">👗</div>
+            </div>
+            <div class="p-body">
+              <div>
+                <h3>Chikankari Kurti + Dupatta Set</h3>
+                <div class="p-price">₹1,199 <s>₹1,599</s></div>
+              </div>
+              <div class="sizes"><span class="sz">S</span><span class="sz sel">M</span><span class="sz">L</span><span class="sz">XL</span></div>
+              <button type="button" class="btn btn-accent add-bag" data-item="Chikankari Kurti Set (₹1,199)">Add to Inquiry Bag</button>
+            </div>
+          </article>
+
+          <article class="p-card item-card" data-f="men">
+            <div class="p-art" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);">
+              <span class="p-badge">DENIM</span>
+              <div style="font-size:3.2rem;">👖</div>
+            </div>
+            <div class="p-body">
+              <div>
+                <h3>Stretch Slim-Fit Denim Jeans</h3>
+                <div class="p-price">₹999 <s>₹1,399</s></div>
+              </div>
+              <div class="sizes"><span class="sz">30</span><span class="sz sel">32</span><span class="sz">34</span><span class="sz">36</span></div>
+              <button type="button" class="btn btn-accent add-bag" data-item="Stretch Denim Jeans (₹999)">Add to Inquiry Bag</button>
+            </div>
+          </article>
+
+          <article class="p-card item-card" data-f="festive">
+            <div class="p-art" style="background:linear-gradient(135deg,#fef3c7,#fffbeb);">
+              <span class="p-badge">FESTIVE</span>
+              <div style="font-size:3.2rem;">🧥</div>
+            </div>
+            <div class="p-body">
+              <div>
+                <h3>Silk Kurta + Nehru Jacket Set</h3>
+                <div class="p-price">₹1,899 <s>₹2,499</s></div>
+              </div>
+              <div class="sizes"><span class="sz">M</span><span class="sz sel">L</span><span class="sz">XL</span></div>
+              <button type="button" class="btn btn-accent add-bag" data-item="Silk Kurta Jacket Set (₹1,899)">Add to Inquiry Bag</button>
+            </div>
+          </article>
+
+          <article class="p-card item-card" data-f="women">
+            <div class="p-art" style="background:linear-gradient(135deg,#ffe4e6,#fdf2f8);">
+              <span class="p-badge">ETHNIC</span>
+              <div style="font-size:3.2rem;">👘</div>
+            </div>
+            <div class="p-body">
+              <div>
+                <h3>Banarasi Border Silk Saree</h3>
+                <div class="p-price">₹2,299 <s>₹3,199</s></div>
+              </div>
+              <div class="sizes"><span class="sz sel">Free Size (With Blouse)</span></div>
+              <button type="button" class="btn btn-accent add-bag" data-item="Banarasi Silk Saree (₹2,299)">Add to Inquiry Bag</button>
+            </div>
+          </article>
+
+          <article class="p-card item-card" data-f="festive">
+            <div class="p-art" style="background:linear-gradient(135deg,#ede9fe,#f5f3ff);">
+              <span class="p-badge">WEDDING</span>
+              <div style="font-size:3.2rem;">✨</div>
+            </div>
+            <div class="p-body">
+              <div>
+                <h3>Designer Bridal Lehenga Set</h3>
+                <div class="p-price">₹4,999 <s>₹6,999</s></div>
+              </div>
+              <div class="sizes"><span class="sz">S</span><span class="sz sel">M</span><span class="sz">L</span><span class="sz">Custom</span></div>
+              <button type="button" class="btn btn-accent add-bag" data-item="Designer Bridal Lehenga (₹4,999)">Add to Inquiry Bag</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="inquiry" style="background:var(--warm); border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Reserve Size or Book Store Visit</h2>
+          <p>Pasand aaye kapde store par hold karwayein ya shaadi/bulk shopping ke liye time book karein.</p>
+        </div>
+        <form class="order-box" id="clothForm">
+          <div class="form-grid">
+            <input type="text" id="uName" placeholder="Aapka Naam" required />
+            <input type="tel" id="uPhone" placeholder="Mobile / WhatsApp Number" required />
+          </div>
+          <div class="form-grid">
+            <input type="text" id="uItems" placeholder="Selected Item / Size (e.g. Linen Shirt L)" required />
+            <select id="uType">
+              <option>Showroom Pickup &amp; Try</option>
+              <option>Wedding / Family Bulk Order</option>
+              <option>Home Delivery Inquiry</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%;">Send Store Inquiry</button>
+          <div class="ok-msg" id="clothOk"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      VastraVibe Cloth Showroom Demo &bull; Built by <a href="../index.html">Yuvaraj.studio Portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    let bagCount = 0;
+    const pickedList = [];
+
+    document.querySelectorAll(".f-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".f-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const f = btn.getAttribute("data-f");
+        document.querySelectorAll(".item-card").forEach(function (card) {
+          card.classList.toggle("hidden", f !== "all" && card.getAttribute("data-f") !== f);
+        });
+      });
+    });
+
+    document.querySelectorAll(".sizes").forEach(function (group) {
+      group.querySelectorAll(".sz").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          group.querySelectorAll(".sz").forEach(function (s) { s.classList.remove("sel"); });
+          chip.classList.add("sel");
+        });
+      });
+    });
+
+    document.querySelectorAll(".add-bag").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const card = btn.closest(".p-card");
+        const sizeEl = card.querySelector(".sz.sel");
+        const size = sizeEl ? sizeEl.textContent : "Standard";
+        const item = btn.getAttribute("data-item") + " [" + size + "]";
+        bagCount += 1;
+        pickedList.push(item);
+        document.getElementById("bagCount").textContent = bagCount;
+        document.getElementById("uItems").value = pickedList.join(", ");
+        btn.textContent = "Added (" + size + ")";
+      });
+    });
+
+    document.getElementById("clothForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("uName").value.trim();
+      const items = document.getElementById("uItems").value.trim();
+      const box = document.getElementById("clothOk");
+      box.textContent = "Thank you " + name + "! Request for (" + items + ") received. Store par aapka piece try karne ke liye ready rakha jayega. (Demo Preview)";
+      box.style.display = "block";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoorGlow Beauty Parlour | Bridal Makeup, Skin &amp; Hair Studio</title>
+  <style>
+    :root {
+      --bg: #fff7f9;
+      --surface: #ffffff;
+      --blush: #fce7f3;
+      --rose: #db2777;
+      --rose-dark: #9d174d;
+      --gold: #d97706;
+      --ink: #2d1623;
+      --muted: #6e5261;
+      --border: #f5d0e2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 247, 249, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; gap: 1rem; }
+    .logo { font-weight: 900; font-size: 1.25rem; letter-spacing: 0.3px; }
+    .logo span { color: var(--rose); }
+    .nav-links { display: flex; gap: 1.4rem; color: var(--muted); font-weight: 600; font-size: 0.94rem; }
+    .nav-links a:hover { color: var(--rose); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.72rem 1.35rem; border-radius: 999px; font-weight: 700; border: none; cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-rose {
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(219, 39, 119, 0.25);
+    }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+
+    .hero {
+      padding: 3.8rem 0;
+      background: radial-gradient(circle at 82% 20%, rgba(236, 72, 153, 0.16), transparent 46%), var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.2rem; align-items: center; }
+    .pill {
+      display: inline-block; padding: 0.3rem 0.9rem; border-radius: 999px;
+      background: var(--blush); color: var(--rose-dark); font-size: 0.8rem; font-weight: 800; margin-bottom: 1rem;
+      border: 1px solid var(--border);
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.14; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--rose); }
+    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 1.55rem; max-width: 520px; }
+
+    /* Animated Shimmer Makeup Vanity Card */
+    .vanity-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 1.35rem;
+      box-shadow: 0 20px 40px rgba(219, 39, 119, 0.1);
+      position: relative; overflow: hidden;
+    }
+    .sparkle-badge {
+      display: inline-block; background: linear-gradient(135deg, #f59e0b, #ec4899);
+      color: #fff; font-size: 0.74rem; font-weight: 800; padding: 0.26rem 0.75rem;
+      border-radius: 999px; margin-bottom: 0.7rem;
+      animation: glowPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(236,72,153,0.35); }
+      50% { box-shadow: 0 0 18px 4px rgba(236,72,153,0.35); }
+    }
+    .vanity-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 0.9rem; }
+    .v-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.58rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    .v-box strong { display: block; color: var(--rose-dark); font-size: 0.94rem; }
+
+    section { padding: 3.4rem 0; }
+    .sec-head { text-align: center; margin-bottom: 1.8rem; }
+    .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); margin-bottom: 0.3rem; }
+    .sec-head p { color: var(--muted); }
+
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.6rem; }
+    .p-tab {
+      padding: 0.52rem 1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 700; cursor: pointer;
+    }
+    .p-tab.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+    .pkg-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.45rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pkg-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(219, 39, 119, 0.12); }
+    .pkg-card.featured { border: 2px solid var(--rose); background: linear-gradient(180deg, #fff1f7, #ffffff); }
+    .pkg-top { display: flex; justify-content: space-between; align-items: center; }
+    .pkg-tag { font-size: 0.72rem; font-weight: 800; padding: 0.22rem 0.65rem; border-radius: 999px; background: var(--blush); color: var(--rose-dark); }
+    .price { font-size: 1.5rem; font-weight: 900; color: var(--rose); }
+    .pkg-list { list-style: none; display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.88rem; }
+    .hidden { display: none !important; }
+
+    .book-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 1.9rem; max-width: 720px; margin: 0 auto;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem; }
+    input, select {
+      width: 100%; padding: 0.78rem 0.95rem; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit;
+    }
+    .ok-msg {
+      display: none; margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 12px;
+      background: #dcfce7; color: #166534; font-weight: 700;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--rose); font-weight: 700; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .form-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav .btn { padding: 0.52rem 0.95rem; font-size: 0.84rem; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">💄 NOOR<span>GLOW</span></a>
+      <nav class="nav-links">
+        <a href="#packages">Makeup &amp; Packages</a>
+        <a href="#booking">Book Bridal Slot</a>
+      </nav>
+      <a href="#booking" class="btn btn-rose">Book Appointment</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">LADIES BEAUTY PARLOUR &bull; BRIDAL &amp; HD MAKEUP STUDIO</span>
+          <h1>Radiant <span>Bridal, Party &amp; Skincare</span> Specialists</h1>
+          <p>HD &amp; Airbrush Bridal Makeup, Pre-Bridal Glow Facial, Hair Smoothening aur Party Hairstyles — certified makeup artists aur original branded products ke sath.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+            <a href="#booking" class="btn btn-rose">Book Bridal / Party Slot</a>
+            <a href="#packages" class="btn btn-outline">View Makeup Packages</a>
+          </div>
+        </div>
+
+        <div class="vanity-card">
+          <span class="sparkle-badge">✨ Wedding Season Dates Open</span>
+          <img src="../assets/parlour-scene.svg" alt="Makeup artist doing bridal makeup in luxury beauty parlour" style="width:100%; height:auto; border-radius:14px; display:block;" />
+          <div class="vanity-stats">
+            <div class="v-box"><strong>HD / Airbrush</strong>Bridal Look</div>
+            <div class="v-box"><strong>Ladies Only</strong>Private Studio</div>
+            <div class="v-box"><strong>100% Genuine</strong>Branded Kits</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Makeup, Hair &amp; Skincare Rate Card</h2>
+          <p>Wedding, Party ya Daily Beauty Care — har budget ke liye clear transparent packages.</p>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="p-tab active" data-p="all">All Services</button>
+          <button type="button" class="p-tab" data-p="bridal">Bridal Packages</button>
+          <button type="button" class="p-tab" data-p="party">Party &amp; Sagan</button>
+          <button type="button" class="p-tab" data-p="skin">Skin &amp; Hair Care</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="pkg-card featured p-item" data-p="bridal">
+            <div>
+              <div class="pkg-top"><span class="pkg-tag">MOST BOOKED</span><div class="price">₹8,999</div></div>
+              <h3 style="margin:0.55rem 0 0.4rem;">Royal HD Bridal Makeup</h3>
+              <ul class="pkg-list">
+                <li>&check; Long-lasting sweatproof HD base</li>
+                <li>&check; Bridal hairdo + floral/jewellery setting</li>
+                <li>&check; Lehenga &amp; dupatta draping + lashes</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-rose pick-pkg" data-pkg="Royal HD Bridal Makeup (₹8,999)">Book Bridal Package</button>
+          </article>
+
+          <article class="pkg-card p-item" data-p="bridal">
+            <div>
+              <div class="pkg-top"><span class="pkg-tag">PRE-BRIDAL</span><div class="price">₹4,499</div></div>
+              <h3 style="margin:0.55rem 0 0.4rem;">Full Pre-Bridal Glow Ritual</h3>
+              <ul class="pkg-list">
+                <li>&check; Gold / Diamond facial + full body wax</li>
+                <li>&check; Manicure, pedicure &amp; D-tan pack</li>
+                <li>&check; Hair spa &amp; eyebrows threading</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline pick-pkg" data-pkg="Full Pre-Bridal Glow (₹4,499)">Select Pre-Bridal</button>
+          </article>
+
+          <article class="pkg-card p-item" data-p="party">
+            <div>
+              <div class="pkg-top"><span class="pkg-tag">PARTY LOOK</span><div class="price">₹1,999</div></div>
+              <h3 style="margin:0.55rem 0 0.4rem;">Party &amp; Engagement HD Look</h3>
+              <ul class="pkg-list">
+                <li>&check; Dewy/matte eye &amp; base makeup</li>
+                <li>&check; Soft curls / bun hairstyle</li>
+                <li>&check; Saree / gown draping included</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline pick-pkg" data-pkg="Party HD Makeup (₹1,999)">Book Party Slot</button>
+          </article>
+
+          <article class="pkg-card p-item" data-p="party">
+            <div>
+              <div class="pkg-top"><span class="pkg-tag">HALDI / MEHNDI</span><div class="price">₹1,499</div></div>
+              <h3 style="margin:0.55rem 0 0.4rem;">Natural Haldi &amp; Mehndi Glow</h3>
+              <ul class="pkg-list">
+                <li>&check; Fresh floral hair accessories setting</li>
+                <li>&check; Light waterproof daytime makeup</li>
+                <li>&check; Soft peach/pink glam look</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline pick-pkg" data-pkg="Haldi & Mehndi Look (₹1,499)">Select Look</button>
+          </article>
+
+          <article class="pkg-card p-item" data-p="skin">
+            <div>
+              <div class="pkg-top"><span class="pkg-tag">SKIN CARE</span><div class="price">₹799</div></div>
+              <h3 style="margin:0.55rem 0 0.4rem;">O3+ Bridal Glow Facial</h3>
+              <ul class="pkg-list">
+                <li>&check; Deep pore cleansing &amp; brightening</li>
+                <li>&check; Instant radiant festive glow</li>
+                <li>&check; Gentle face &amp; neck relaxation</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline pick-pkg" data-pkg="O3+ Glow Facial (₹799)">Book Facial</button>
+          </article>
+
+          <article class="pkg-card p-item" data-p="skin">
+            <div>
+              <div class="pkg-top"><span class="pkg-tag">HAIR STUDIO</span><div class="price">₹2,499</div></div>
+              <h3 style="margin:0.55rem 0 0.4rem;">Keratin &amp; Hair Smoothening</h3>
+              <ul class="pkg-list">
+                <li>&check; Frizz-free silky smooth shine</li>
+                <li>&check; Customized layer/step haircut</li>
+                <li>&check; Nourishing serum &amp; aftercare guide</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline pick-pkg" data-pkg="Keratin & Smoothening (₹2,499)">Book Hair Session</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" style="background:var(--blush); border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Book Your Parlour &amp; Bridal Date</h2>
+          <p>Wedding dates jaldi full hoti hain — apni date aur package abhi check karein.</p>
+        </div>
+        <form class="book-box" id="parlourForm">
+          <div class="form-grid">
+            <input type="text" id="pName" placeholder="Aapka Naam" required />
+            <input type="tel" id="pPhone" placeholder="Mobile / WhatsApp Number" required />
+          </div>
+          <div class="form-grid">
+            <select id="pPkg">
+              <option>Royal HD Bridal Makeup (₹8,999)</option>
+              <option>Full Pre-Bridal Glow (₹4,499)</option>
+              <option>Party HD Makeup (₹1,999)</option>
+              <option>Haldi &amp; Mehndi Look (₹1,499)</option>
+              <option>O3+ Glow Facial (₹799)</option>
+              <option>Keratin &amp; Smoothening (₹2,499)</option>
+            </select>
+            <input type="date" id="pDate" required />
+          </div>
+          <button type="submit" class="btn btn-rose" style="width:100%;">Request Appointment Slot</button>
+          <div class="ok-msg" id="parlourOk"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      NoorGlow Beauty Parlour Demo &bull; Built by <a href="../index.html">Yuvaraj.studio Portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".p-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".p-tab").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const p = btn.getAttribute("data-p");
+        document.querySelectorAll(".p-item").forEach(function (card) {
+          card.classList.toggle("hidden", p !== "all" && card.getAttribute("data-p") !== p);
+        });
+      });
+    });
+
+    document.querySelectorAll(".pick-pkg").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.getElementById("pPkg").value = btn.getAttribute("data-pkg");
+        document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("parlourForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const n = document.getElementById("pName").value.trim();
+      const pkg = document.getElementById("pPkg").value;
+      const dt = document.getElementById("pDate").value;
+      const box = document.getElementById("parlourOk");
+      box.textContent = "Thank you " + n + "! " + pkg + " ke liye " + dt + " ki booking request receive ho gayi hai. (Demo Preview)";
+      box.style.display = "block";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

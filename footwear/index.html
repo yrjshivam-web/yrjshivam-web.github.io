@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrideMax Footwear | Sneakers, Sports &amp; Formal Shoe Store</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --card: #1b2640;
+      --accent: #f97316;
+      --accent-2: #fb923c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(249, 115, 22, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; gap: 1rem; }
+    .logo { font-weight: 900; font-size: 1.25rem; letter-spacing: 0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.4rem; color: var(--muted); font-weight: 600; font-size: 0.94rem; }
+    .nav-links a:hover { color: var(--accent-2); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.72rem 1.3rem; border-radius: 10px; font-weight: 700; border: none; cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-orange { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; box-shadow: 0 8px 22px rgba(249,115,22,0.28); }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.18); background: transparent; color: var(--text); }
+
+    .hero {
+      padding: 3.8rem 0;
+      background: radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.2), transparent 45%), var(--bg);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.2rem; align-items: center; }
+    .badge {
+      display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px;
+      background: rgba(249, 115, 22, 0.16); border: 1px solid var(--border);
+      color: #fdba74; font-weight: 800; font-size: 0.8rem; margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.12; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 1.6rem; max-width: 520px; }
+
+    /* Animated Floating Sneaker Box */
+    .shoe-stage {
+      background: linear-gradient(155deg, #162038, #0e1628);
+      border: 1px solid var(--border);
+      border-radius: 22px; padding: 1.4rem; text-align: center;
+      position: relative;
+    }
+    .float-shoe { animation: hoverShoe 3s ease-in-out infinite; }
+    @keyframes hoverShoe {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-9px) rotate(1deg); }
+    }
+    .shoe-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1rem; }
+    .spec-box { background: var(--card); border-radius: 10px; padding: 0.58rem; font-size: 0.8rem; color: var(--muted); }
+    .spec-box strong { display: block; color: var(--accent-2); font-size: 0.94rem; }
+
+    section { padding: 3.4rem 0; }
+    .sec-head { text-align: center; margin-bottom: 1.8rem; }
+    .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); margin-bottom: 0.3rem; }
+    .sec-head p { color: var(--muted); }
+
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.6rem; }
+    .t-btn {
+      padding: 0.52rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: var(--surface); color: var(--muted); font-weight: 700; cursor: pointer;
+    }
+    .t-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+    .shoe-card {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .shoe-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .shoe-top {
+      padding: 1.3rem; background: linear-gradient(135deg, rgba(249,115,22,0.14), rgba(15,23,42,0.9));
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .shoe-cat { font-size: 0.72rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 999px; background: rgba(249,115,22,0.2); color: #fdba74; }
+    .shoe-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; justify-content: space-between; }
+    .price { font-size: 1.4rem; font-weight: 900; color: var(--accent-2); }
+    .uk-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .uk-btn {
+      padding: 0.24rem 0.56rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15);
+      background: var(--bg); color: var(--muted); font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .uk-btn.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .hidden { display: none !important; }
+
+    .reserve-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.9rem; max-width: 720px; margin: 0 auto;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem; }
+    input, select {
+      width: 100%; padding: 0.78rem 0.92rem; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15); background: var(--bg); color: var(--text); font-family: inherit;
+    }
+    .ok-msg {
+      display: none; margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 10px;
+      background: rgba(34, 197, 94, 0.16); color: #86efac; font-weight: 700;
+    }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--accent-2); font-weight: 700; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .form-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">👟 STRIDE<span>MAX</span></a>
+      <nav class="nav-links">
+        <a href="#collection">Shoes &amp; Sneakers</a>
+        <a href="#reserve">Size Check &amp; Hold</a>
+      </nav>
+      <a href="#reserve" class="btn btn-orange">Check Size</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">SPORTS &bull; SNEAKERS &bull; FORMALS &bull; DAILY WEAR</span>
+          <h1>Every Step Strong with <span>Right Fit &amp; Cushion</span></h1>
+          <p>Running shoes, stylish sneakers, office leather formals ya comfortable daily sandals — apna UK size online check karke dukaan par hold karwayein.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+            <a href="#collection" class="btn btn-orange">Explore Footwear Shelf</a>
+            <a href="#reserve" class="btn btn-outline">Reserve Pair Now</a>
+          </div>
+        </div>
+
+        <div class="shoe-stage">
+          <img src="../assets/footwear-scene.svg" alt="Customer trying sneakers inside modern footwear store" style="width:100%; height:auto; border-radius:14px; display:block;" />
+          <div class="shoe-specs">
+            <div class="spec-box"><strong>UK 5 – 11</strong>All Sizes</div>
+            <div class="spec-box"><strong>₹499+</strong>Daily &amp; Sports</div>
+            <div class="spec-box"><strong>7-Day</strong>Size Exchange</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Footwear Shelf &amp; Live UK Sizes</h2>
+          <p>Category filter karein, apna UK size select karein, aur pair reserve karein.</p>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="t-btn active" data-tab="all">All Footwear</button>
+          <button type="button" class="t-btn" data-tab="sports">Sports &amp; Running</button>
+          <button type="button" class="t-btn" data-tab="sneaker">Casual Sneakers</button>
+          <button type="button" class="t-btn" data-tab="formal">Formal &amp; Sandals</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="shoe-card f-card" data-tab="sports">
+            <div class="shoe-top"><span class="shoe-cat">RUNNING PRO</span><span style="font-size:2rem;">🏃</span></div>
+            <div class="shoe-body">
+              <div>
+                <h3>AeroFlex 5km Marathon Runner</h3>
+                <div class="price">₹1,299</div>
+                <p style="color:var(--muted); font-size:0.88rem; margin-top:0.25rem;">Lightweight mesh upper, shock-absorbing EVA sole — road &amp; ground running ke liye best.</p>
+              </div>
+              <div class="uk-row"><span class="uk-btn">UK 6</span><span class="uk-btn sel">UK 7</span><span class="uk-btn">UK 8</span><span class="uk-btn">UK 9</span><span class="uk-btn">UK 10</span></div>
+              <button type="button" class="btn btn-orange pick-shoe" data-shoe="AeroFlex 5km Runner (₹1,299)">Reserve This Pair</button>
+            </div>
+          </article>
+
+          <article class="shoe-card f-card" data-tab="sneaker">
+            <div class="shoe-top"><span class="shoe-cat">STREETWEAR</span><span style="font-size:2rem;">👟</span></div>
+            <div class="shoe-body">
+              <div>
+                <h3>UrbanHigh Chunky Sneakers</h3>
+                <div class="price">₹1,099</div>
+                <p style="color:var(--muted); font-size:0.88rem; margin-top:0.25rem;">Memory foam insole &amp; anti-slip grip for college, outings &amp; daily style.</p>
+              </div>
+              <div class="uk-row"><span class="uk-btn sel">UK 6</span><span class="uk-btn">UK 7</span><span class="uk-btn">UK 8</span><span class="uk-btn">UK 9</span></div>
+              <button type="button" class="btn btn-orange pick-shoe" data-shoe="UrbanHigh Chunky Sneakers (₹1,099)">Reserve This Pair</button>
+            </div>
+          </article>
+
+          <article class="shoe-card f-card" data-tab="formal">
+            <div class="shoe-top"><span class="shoe-cat">OFFICE &amp; WEDDING</span><span style="font-size:2rem;">👞</span></div>
+            <div class="shoe-body">
+              <div>
+                <h3>Classic Oxford Leather Formal</h3>
+                <div class="price">₹1,499</div>
+                <p style="color:var(--muted); font-size:0.88rem; margin-top:0.25rem;">Soft padded heel collar, shine finish &amp; long-hour comfort for office &amp; functions.</p>
+              </div>
+              <div class="uk-row"><span class="uk-btn">UK 7</span><span class="uk-btn sel">UK 8</span><span class="uk-btn">UK 9</span><span class="uk-btn">UK 10</span></div>
+              <button type="button" class="btn btn-orange pick-shoe" data-shoe="Classic Oxford Formal (₹1,499)">Reserve This Pair</button>
+            </div>
+          </article>
+
+          <article class="shoe-card f-card" data-tab="formal">
+            <div class="shoe-top"><span class="shoe-cat">LADIES &amp; DAILY</span><span style="font-size:2rem;">👡</span></div>
+            <div class="shoe-body">
+              <div>
+                <h3>SoftWalk Comfort Sandals &amp; Flats</h3>
+                <div class="price">₹599</div>
+                <p style="color:var(--muted); font-size:0.88rem; margin-top:0.25rem;">Washable waterproof cushion straps for everyday market &amp; college comfort.</p>
+              </div>
+              <div class="uk-row"><span class="uk-btn">UK 4</span><span class="uk-btn sel">UK 5</span><span class="uk-btn">UK 6</span><span class="uk-btn">UK 7</span></div>
+              <button type="button" class="btn btn-orange pick-shoe" data-shoe="SoftWalk Comfort Sandals (₹599)">Reserve This Pair</button>
+            </div>
+          </article>
+
+          <article class="shoe-card f-card" data-tab="sports">
+            <div class="shoe-top"><span class="shoe-cat">GYM &amp; TRAINER</span><span style="font-size:2rem;">🏋️</span></div>
+            <div class="shoe-body">
+              <div>
+                <h3>GripPro Flat-Sole Gym Trainer</h3>
+                <div class="price">₹949</div>
+                <p style="color:var(--muted); font-size:0.88rem; margin-top:0.25rem;">Stable heel base designed for squats, agility drills &amp; treadmill workouts.</p>
+              </div>
+              <div class="uk-row"><span class="uk-btn">UK 7</span><span class="uk-btn sel">UK 8</span><span class="uk-btn">UK 9</span><span class="uk-btn">UK 10</span></div>
+              <button type="button" class="btn btn-orange pick-shoe" data-shoe="GripPro Gym Trainer (₹949)">Reserve This Pair</button>
+            </div>
+          </article>
+
+          <article class="shoe-card f-card" data-tab="sneaker">
+            <div class="shoe-top"><span class="shoe-cat">SLIP-ON</span><span style="font-size:2rem;">🥿</span></div>
+            <div class="shoe-body">
+              <div>
+                <h3>BreezeKnit Loafers &amp; Slip-Ons</h3>
+                <div class="price">₹699</div>
+                <p style="color:var(--muted); font-size:0.88rem; margin-top:0.25rem;">Zero-lace stretchable breathable knit — easy wear for travel &amp; daily use.</p>
+              </div>
+              <div class="uk-row"><span class="uk-btn">UK 6</span><span class="uk-btn sel">UK 7</span><span class="uk-btn">UK 8</span><span class="uk-btn">UK 9</span></div>
+              <button type="button" class="btn btn-orange pick-shoe" data-shoe="BreezeKnit Loafers (₹699)">Reserve This Pair</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reserve" style="background:rgba(255,255,255,0.02); border-top:1px solid rgba(255,255,255,0.08);">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Hold Your Size at the Shop</h2>
+          <p>Dukaan par aane se pehle apna size block karwayein — taaki size khatam na ho!</p>
+        </div>
+        <form class="reserve-card" id="shoeForm">
+          <div class="form-grid">
+            <input type="text" id="sName" placeholder="Aapka Naam" required />
+            <input type="tel" id="sPhone" placeholder="Mobile / WhatsApp Number" required />
+          </div>
+          <div class="form-grid">
+            <input type="text" id="sModel" placeholder="Selected Shoe Model" value="AeroFlex 5km Runner (₹1,299)" required />
+            <select id="sSize">
+              <option>UK 5</option><option>UK 6</option><option selected>UK 7</option><option>UK 8</option><option>UK 9</option><option>UK 10</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-orange" style="width:100%;">Reserve Pair for Try-On</button>
+          <div class="ok-msg" id="shoeOk"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      StrideMax Footwear Store Demo &bull; Built by <a href="../index.html">Yuvaraj.studio Portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".t-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".t-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const tab = btn.getAttribute("data-tab");
+        document.querySelectorAll(".f-card").forEach(function (card) {
+          card.classList.toggle("hidden", tab !== "all" && card.getAttribute("data-tab") !== tab);
+        });
+      });
+    });
+
+    document.querySelectorAll(".uk-row").forEach(function (row) {
+      row.querySelectorAll(".uk-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          row.querySelectorAll(".uk-btn").forEach(function (b) { b.classList.remove("sel"); });
+          btn.classList.add("sel");
+        });
+      });
+    });
+
+    document.querySelectorAll(".pick-shoe").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const card = btn.closest(".shoe-card");
+        const selSize = card.querySelector(".uk-btn.sel");
+        document.getElementById("sModel").value = btn.getAttribute("data-shoe");
+        if (selSize) document.getElementById("sSize").value = selSize.textContent;
+        document.getElementById("reserve").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("shoeForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const n = document.getElementById("sName").value.trim();
+      const m = document.getElementById("sModel").value.trim();
+      const sz = document.getElementById("sSize").value;
+      const box = document.getElementById("shoeOk");
+      box.textContent = "Awesome " + n + "! " + m + " (" + sz + ") store counter par hold karne ki request mil gayi hai. (Demo Preview)";
+      box.style.display = "block";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
